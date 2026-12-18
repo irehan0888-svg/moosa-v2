@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descriptive Statistics Calculator – Free Online | Moosa Tech</title>
+<meta name="description" content="Mean, median, standard deviation and range for a list of numbers.">
+<meta name="claude:search" content="Free online calculator hub with loan EMI, compound interest, BMI, date difference, age, unit conversion, statistics, concrete volume and more. Enter numbers, get instant results, save history, copy or share.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0b2559;--blue:#1e4fb8;--paper:#f6f8fc;--ink:#14213d;--muted:#5b6785;--line:#e2e8f5;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;color:var(--navy);margin:0;letter-spacing:-.01em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid rgba(30,79,184,.35);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px clamp(16px,4vw,40px);padding-top:calc(12px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.35rem;color:var(--navy);text-decoration:none;margin-right:auto}
+.brand span{color:var(--blue)}
+#q{flex:1 1 220px;max-width:380px;padding:10px 14px;border:1px solid #d3dbec;border-radius:12px;font:inherit;background:#fbfcfe}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--navy)}
+main{max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 48px}
+.hero{background:linear-gradient(120deg,#0b2559 0%,#1a3f8f 70%,#2b5fd1 100%);color:#fff;border-radius:26px;padding:clamp(26px,5vw,56px);margin-bottom:26px}
+.hero h1{color:#fff;font-size:clamp(1.9rem,4.5vw,3rem);max-width:18ch;line-height:1.1}
+.hero p{margin:14px 0 0;max-width:52ch;color:#d6e2ff;font-size:1.05rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;scrollbar-width:thin}
+.chip{border:1px solid #d3dbec;background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;white-space:nowrap;font:inherit;font-size:.9rem;font-weight:600;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sec{margin:28px 0 12px;font-size:1.15rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px);border-color:#b9c9ee;box-shadow:0 14px 30px -18px rgba(11,37,89,.35)}
+.card .ic{width:36px;height:36px;border-radius:10px;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.card h3{font-size:1.08rem;margin:12px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.back{display:inline-block;margin-bottom:14px;font-weight:600;text-decoration:none}
+.kicker{color:var(--blue);font-weight:600;font-size:.9rem}
+.lead{color:var(--muted);margin:8px 0 22px;max-width:60ch}
+label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.92rem;margin:16px 0 6px;color:var(--navy)}
+.rv{color:var(--blue);font-weight:700}
+input,select{width:100%;padding:11px 13px;border:1px solid #d3dbec;border-radius:12px;font:inherit;color:var(--ink);background:#fbfcfe}
+input[type=range]{padding:0;accent-color:var(--blue);margin-top:8px}
+input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(--blue)}
+.res{display:grid;gap:10px}
+.r{background:linear-gradient(135deg,#f1f5ff,#ffffff);border:1px solid #d9e4fb;border-radius:14px;padding:14px 16px}
+.r small{display:block;color:var(--muted);font-size:.85rem}
+.r b{font-family:"Fraunces",Georgia,serif;font-size:1.5rem;color:var(--navy);font-weight:700;word-break:break-word}
+.empty{color:var(--muted);margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1px solid #d3dbec;background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:600;color:var(--navy)}
+.btn:hover{border-color:var(--blue)}
+.btn.p{background:var(--navy);border-color:var(--navy);color:#fff}
+.err{color:#b42318;font-size:.92rem;min-height:1.4em;margin-top:10px}
+.hist{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.9rem}
+.hist li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.page p{max-width:68ch}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px clamp(16px,4vw,40px);padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
+footer a{color:var(--navy);margin-right:16px;text-decoration:none;font-weight:600}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:14px;color:#fff}
+.hbtn{margin-top:22px;background:#fff;color:var(--navy);border-color:#fff}
+.hbtn:hover{background:#eef3ff}
+.sctl{display:flex;align-items:center;gap:14px;margin-top:28px}
+.dots{display:flex;gap:8px}
+.dot{width:9px;height:9px;border-radius:99px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.dot.on{width:28px;background:#fff}
+.sarr{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+.sarr:hover{background:rgba(255,255,255,.12)}
+.page h2{font-size:1.3rem;margin:26px 0 8px}
+.page ul{padding-left:20px;color:var(--muted)}
+.page li{margin:6px 0}
+.page p{margin:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="/calc/stats">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Descriptive Statistics Calculator – Free Online | Moosa Tech">
+<meta property="og:description" content="Mean, median, standard deviation and range for a list of numbers.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Moosa<span>Tech</span></a>
+  <input id="q" type="search" placeholder="Search calculators" aria-label="Search calculators">
+  <nav aria-label="Main"><a href="/about">About</a><a href="/contact">Contact</a></nav>
+</header>
+<main id="app"></main>
+<footer>
+  <div>© 2026 Moosa Tech. Results are for planning and general information.</div>
+  <div style="margin-top:10px"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.__route="calc/stats";</script>
+<script>
+const CATS=[["finance","Finance","$"],["business","Business","B"],["math","Math","∑"],["health","Health","♥"],["education","Education","E"],["construction","Construction","⌂"],["date","Date & Time","◷"],["units","Unit Conversion","↔"],["stats","Statistics","σ"],["daily","Daily Life","☀"]];
+const CAT=Object.fromEntries(CATS.map(([id,n,i])=>[id,{n,i}]));
+const GP=[[4,"A (4.0)"],[3.7,"A- (3.7)"],[3.3,"B+ (3.3)"],[3,"B (3.0)"],[2.7,"B- (2.7)"],[2.3,"C+ (2.3)"],[2,"C (2.0)"],[1.7,"C- (1.7)"],[1.3,"D+ (1.3)"],[1,"D (1.0)"],[0,"F (0.0)"]];
+const WU=[["kg","Kilograms"],["g","Grams"],["lb","Pounds"],["oz","Ounces"]];
+const WF={kg:1,g:.001,lb:.45359237,oz:.0283495231};
+const AO=[["m2","Square meters"],["ft2","Square feet"],["km2","Square kilometers"],["acre","Acres"],["yd2","Square yards"],["mi2","Square miles"]];
+const AF={m2:1,ft2:.09290304,km2:1e6,acre:4046.8564224,yd2:.83612736,mi2:2589988.110336};
+const SO=[["mps","Meters per second"],["kmh","Kilometers per hour"],["mph","Miles per hour"],["kn","Knots"]];
+const SF={mps:1,kmh:1/3.6,mph:.44704,kn:.514444};
+const VO=[["l","Liters"],["ml","Milliliters"],["gal","US gallons"],["cup","US cups"],["floz","US fl oz"]];
+const VF={l:1,ml:.001,gal:3.785411784,cup:.2365882365,floz:.0295735296};
+const CV=F=>v=>{if(!Number.isFinite(v.val))throw"Enter a value to convert.";return[["Result",`${f(v.val*F[v.from]/F[v.to],6)} ${v.to}`]]};
+const UNITS=[["m","Meters"],["km","Kilometers"],["cm","Centimeters"],["mm","Millimeters"],["mi","Miles"],["yd","Yards"],["ft","Feet"],["in","Inches"]];
+const LEN={m:1,km:1000,cm:.01,mm:.001,mi:1609.344,yd:.9144,ft:.3048,in:.0254};
+
+const f=(x,d=2)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const [y,m,d]=String(s).split("-").map(Number);const t=Date.UTC(y,m-1,d);if(isNaN(t))throw"Please pick valid dates.";return t};
+const DAY=864e5;
+
+const C=[
+{id:"emi",e:"EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments. Example: a $500,000 loan at 9.5% for 10 years gives a monthly EMI of about $6,470.",cat:"finance",t:"Loan EMI",d:"Monthly installment, total interest and total payable for a loan.",
+ f:[{k:"p",l:"Loan amount",v:500000,min:1000,max:50000000,s:1000},{k:"r",l:"Annual interest rate (%)",v:9.5,min:0,max:40,s:.1,rg:1},{k:"y",l:"Tenure (years)",v:10,min:1,max:40,s:1,rg:1}],
+ calc:v=>{if(!(v.p>0)||!(v.y>0)||v.r<0)throw"Enter a positive loan amount, rate and tenure.";const N=v.y*12,m=v.r/1200;const e=m?v.p*m*(1+m)**N/((1+m)**N-1):v.p/N;return[["Monthly EMI",f(e)],["Total interest",f(e*N-v.p)],["Total payable",f(e*N)]]}},
+{id:"compound",e:"Future value A = P × (1 + r/n)^(n × t), where P is the principal, r is the annual rate, n is the number of compounding periods per year and t is the number of years. Example: $10,000 at 7% compounded monthly for 5 years grows to about $14,180.",cat:"finance",t:"Compound Interest",d:"Future value of an investment with interest compounded at any frequency.",
+ f:[{k:"p",l:"Principal",v:10000,min:0,max:1e9,s:100},{k:"r",l:"Annual rate (%)",v:7,min:0,max:50,s:.1,rg:1},{k:"y",l:"Years",v:5,min:0,max:100,s:1,rg:1},{k:"n",l:"Compounding",t:"sel",v:12,o:[[1,"Yearly"],[4,"Quarterly"],[12,"Monthly"],[365,"Daily"]]}],
+ calc:v=>{if(!(v.p>=0)||!(v.y>=0))throw"Enter a valid principal and period.";const A=v.p*(1+v.r/100/v.n)**(v.n*v.y);return[["Maturity amount",f(A)],["Interest earned",f(A-v.p)]]}},
+{id:"simple",e:"Simple interest I = P × r × t ÷ 100. Interest is calculated only on the original amount. Example: $20,000 at 5% for 3 years earns $3,000 in interest.",cat:"finance",t:"Simple Interest",d:"Interest and total amount for a principal at a flat annual rate.",
+ f:[{k:"p",l:"Principal",v:20000,min:0,max:1e9,s:100},{k:"r",l:"Annual rate (%)",v:5,min:0,max:100,s:.1,rg:1},{k:"y",l:"Years",v:3,min:0,max:100,s:.5,rg:1}],
+ calc:v=>{if(!(v.p>=0)||!(v.y>=0))throw"Enter a valid principal and period.";const I=v.p*v.r*v.y/100;return[["Simple interest",f(I)],["Total amount",f(v.p+I)]]}},
+{id:"discount",e:"Savings = price × discount ÷ 100, and final price = price − savings. Example: a $120 item with 25% off saves $30 and costs $90.",cat:"finance",t:"Discount Calculator",d:"Shows how much you save and the final price after a percentage off.",
+ f:[{k:"p",l:"Original price",v:120,min:0,max:1e9,s:1},{k:"r",l:"Discount (%)",v:25,min:0,max:100,s:1,rg:1}],
+ calc:v=>{if(!(v.p>=0)||!(v.r>=0&&v.r<=100))throw"Enter a price and a discount between 0 and 100.";const s=v.p*v.r/100;return[["You save",f(s)],["Final price",f(v.p-s)]]}},
+{id:"margin",e:"Profit = revenue − cost. Profit margin = profit ÷ revenue × 100, and markup = profit ÷ cost × 100. Example: revenue of $5,000 and cost of $3,200 give a profit of $1,800, a margin of 36% and a markup of 56.25%.",cat:"business",t:"Profit Margin",d:"Profit, gross margin and markup from revenue and cost.",
+ f:[{k:"rev",l:"Revenue (selling price × units)",v:5000,min:0,max:1e9,s:10},{k:"cost",l:"Cost (total)",v:3200,min:0,max:1e9,s:10}],
+ calc:v=>{if(!(v.rev>0))throw"Revenue must be greater than zero.";if(!(v.cost>=0))throw"Enter a valid cost.";const p=v.rev-v.cost;return[["Profit",f(p)],["Profit margin",f(p/v.rev*100)+"%"],["Markup on cost",v.cost>0?f(p/v.cost*100)+"%":"N/A"]]}},
+{id:"percent",e:"A as a percent of B = A ÷ B × 100. Percent change from A to B = (B − A) ÷ |A| × 100. Example: 45 is 22.5% of 200, and the change from 45 to 200 is +344.4%.",cat:"math",t:"Percentage Calculator",d:"Express A as a percent of B, and find the percent change from A to B.",
+ f:[{k:"a",l:"Value A",v:45,s:"any"},{k:"b",l:"Value B",v:200,s:"any"}],
+ calc:v=>{if(!Number.isFinite(v.a)||!Number.isFinite(v.b))throw"Enter both values.";if(v.b===0)throw"Value B cannot be zero.";const r=[["A as % of B",f(v.a/v.b*100)+"%"]];if(v.a!==0)r.push(["Change from A to B",f((v.b-v.a)/Math.abs(v.a)*100)+"%"]);return r}},
+{id:"quadratic",e:"For ax² + bx + c = 0, the roots are (−b ± √(b² − 4ac)) ÷ 2a. The discriminant D = b² − 4ac decides the type of roots: two real roots if D is positive, one if D is zero, and two complex roots if D is negative. Example: x² − 3x + 2 = 0 has roots 1 and 2.",cat:"math",t:"Quadratic Equation Solver",d:"Solves ax² + bx + c = 0, including complex roots.",
+ f:[{k:"a",l:"a",v:1,s:"any"},{k:"b",l:"b",v:-3,s:"any"},{k:"c",l:"c",v:2,s:"any"}],
+ calc:v=>{if(!Number.isFinite(v.a)||!Number.isFinite(v.b)||!Number.isFinite(v.c))throw"Enter numbers for a, b and c.";if(v.a===0)throw"a must not be zero.";const D=v.b*v.b-4*v.a*v.c,A=2*v.a;const r=[["Discriminant (D)",f(D,4)]];if(D>0)r.push(["Roots",`x₁ = ${f((-v.b+Math.sqrt(D))/A,4)}, x₂ = ${f((-v.b-Math.sqrt(D))/A,4)}`]);else if(D===0)r.push(["Root",f(-v.b/A,4)]);else r.push(["Roots (complex)",`${f(-v.b/A,4)} ± ${f(Math.sqrt(-D)/Math.abs(A),4)}i`]);return r}},
+{id:"bmi",e:"BMI = weight (kg) ÷ height (m)². Imperial units are converted first: 1 foot = 12 inches, 1 inch = 2.54 cm and 1 pound = 0.4536 kg. Categories: below 18.5 is underweight, 18.5 to 24.9 is healthy, 25 to 29.9 is overweight and 30 or above is obese. Example: 5 ft 9 in and 154 lb gives a BMI of about 22.7. BMI is a screening tool and does not measure body fat directly.",cat:"health",t:"BMI Calculator",d:"Body mass index in metric or imperial units, with category and healthy weight range.",
+ f:[{k:"u",l:"Units",t:"sel",v:"m",o:[["m","Metric (cm, kg)"],["i","Imperial (ft, in, lb)"]]},{k:"h",l:"Height (cm)",v:175,min:100,max:250,s:1,rg:1,w:"u=m"},{k:"w",l:"Weight (kg)",v:70,min:20,max:400,s:.1,rg:1,w:"u=m"},{k:"ft",l:"Height (feet)",v:5,min:3,max:8,s:1,w:"u=i"},{k:"inch",l:"Height (inches)",v:9,min:0,max:11,s:1,w:"u=i"},{k:"lb",l:"Weight (lb)",v:154,min:44,max:880,s:1,w:"u=i"}],
+ calc:v=>{let h,w;if(v.u==="i"){if(!(v.ft>=0)||!(v.inch>=0&&v.inch<12)||!(v.lb>0))throw"Enter feet, inches (0 to 11) and weight.";h=(v.ft*12+v.inch)*2.54;w=v.lb*0.45359237}else{if(!(v.h>0)||!(v.w>0))throw"Enter a valid height and weight.";h=v.h;w=v.w}const m=h/100,b=w/(m*m);const c=b<18.5?"Underweight":b<25?"Healthy weight":b<30?"Overweight":"Obese";const r=[["BMI",f(b,1)],["Category",c],["Healthy weight range",`${f(18.5*m*m,1)} – ${f(24.9*m*m,1)} kg`]];if(v.u==="i")r.push(["Healthy weight range (imperial)",`${f(18.5*m*m/0.45359237,0)} – ${f(24.9*m*m/0.45359237,0)} lb`]);return r}},
+{id:"grade",e:"Required final score = (target − current × (1 − w)) ÷ w, where w is the final exam weight as a decimal. Example: a current grade of 78%, a final worth 30% and a target of 80% needs about 84.7% on the final.",cat:"education",t:"Final Exam Score Needed",d:"The score you need on a final exam to reach your target course grade.",
+ f:[{k:"cur",l:"Current course grade (%)",v:78,min:0,max:100,s:.1,rg:1},{k:"w",l:"Final exam weight (%)",v:30,min:1,max:100,s:1,rg:1},{k:"t",l:"Target course grade (%)",v:85,min:0,max:100,s:.1,rg:1}],
+ calc:v=>{if(!(v.w>0&&v.w<=100))throw"Final exam weight must be between 1 and 100.";const req=(v.t-v.cur*(1-v.w/100))/(v.w/100);const r=[["Score needed on final",f(req,1)+"%"]];if(req>100)r.push(["Outcome","Not reachable with the final alone"]);else if(req<=0)r.push(["Outcome","Already secured"]);return r}},
+{id:"slab",e:"Volume = length × width × thickness, with thickness converted from centimeters to meters. Example: a slab of 6 m × 4 m × 10 cm is 2.4 m³, and adding 5% waste gives 2.52 m³ to order.",cat:"construction",t:"Concrete Slab Volume",d:"Concrete volume for a rectangular slab, with 5% waste allowance.",
+ f:[{k:"l",l:"Length (m)",v:6,min:0,max:500,s:.01},{k:"w",l:"Width (m)",v:4,min:0,max:500,s:.01},{k:"t",l:"Thickness (cm)",v:10,min:0,max:300,s:1}],
+ calc:v=>{if(!(v.l>0&&v.w>0&&v.t>0))throw"Enter length, width and thickness greater than zero.";const vol=v.l*v.w*v.t/100;return[["Concrete volume",f(vol,3)+" m³"],["Order with 5% waste",f(vol*1.05,3)+" m³"],["Slab area",f(v.l*v.w)+" m²"]]}},
+{id:"datediff",e:"Days = the number of days between the two dates. Weeks = days ÷ 7, months ≈ days ÷ 30.44 and years ≈ days ÷ 365.25. Example: from 1 January 2026 to 31 December 2026 is 364 days.",cat:"date",t:"Date Difference",d:"Days, weeks, months and years between two dates.",
+ f:[{k:"s",l:"Start date",t:"date",v:"2026-01-01"},{k:"e",l:"End date",t:"date",v:"2026-12-31"}],
+ calc:v=>{const d=Math.round(Math.abs(pd(v.e)-pd(v.s))/DAY);return[["Days",f(d,0)],["Weeks",f(d/7,1)],["Months (approx.)",f(d/30.4375,1)],["Years (approx.)",f(d/365.25,2)]]}},
+{id:"age",e:"Years, months and days are counted from your date of birth to today, borrowing a month or year where needed. Example: someone born on 15 June 1995 has an age that changes on every birthday, and the total days lived is shown too.",cat:"date",t:"Age Calculator",d:"Exact age in years, months and days from a date of birth.",
+ f:[{k:"dob",l:"Date of birth",t:"date",v:"1995-06-15"}],
+ calc:v=>{const b=v.dob.split("-").map(Number),now=new Date();const ny=now.getFullYear(),nm=now.getMonth()+1,nd=now.getDate();if(pd(v.dob)>Date.UTC(ny,nm-1,nd))throw"Date of birth cannot be in the future.";let y=ny-b[0],m=nm-b[1],d=nd-b[2];if(d<0){m--;d+=new Date(ny,nm-1,0).getDate()}if(m<0){y--;m+=12}const days=Math.floor((Date.UTC(ny,nm-1,nd)-pd(v.dob))/DAY);return[["Age",`${y} years, ${m} months, ${d} days`],["Total days lived",f(days,0)]]}},
+{id:"units",e:"The value is multiplied by the factor for the starting unit and divided by the factor for the target unit, using meters as the base. Example: 10 km ÷ 1.609344 ≈ 6.2137 miles.",cat:"units",t:"Length Converter",d:"Convert between metric and imperial length units instantly.",
+ f:[{k:"val",l:"Value",v:10,s:"any"},{k:"from",l:"From",t:"sel",v:"km",o:UNITS},{k:"to",l:"To",t:"sel",v:"mi",o:UNITS}],
+ calc:v=>{if(!Number.isFinite(v.val))throw"Enter a value to convert.";const r=v.val*LEN[v.from]/LEN[v.to];return[["Result",`${f(r,6)} ${v.to}`],["Formula",`${v.val} ${v.from} × ${f(LEN[v.from],6)} ÷ ${f(LEN[v.to],6)}`]]}},
+{id:"stats",e:"Mean = sum ÷ count. Median is the middle value when the numbers are sorted. Sample standard deviation = √(Σ(x − mean)² ÷ (n − 1)). Example: the numbers 12, 45, 7, 23, 19, 31 have a mean of about 22.83.",cat:"stats",t:"Descriptive Statistics",d:"Mean, median, standard deviation and range for a list of numbers.",
+ f:[{k:"nums",l:"Numbers (comma or space separated)",t:"text",v:"12, 45, 7, 23, 19, 31",ph:"e.g. 4, 8, 15"}],
+ calc:v=>{const a=String(v.nums).split(/[\s,]+/).filter(Boolean).map(Number);if(!a.length||a.some(x=>!Number.isFinite(x)))throw"Enter a list of numbers separated by commas.";const n=a.length,s=[...a].sort((x,y)=>x-y);const mean=a.reduce((x,y)=>x+y,0)/n;const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;const sd=n>1?Math.sqrt(a.reduce((x,y)=>x+(y-mean)**2,0)/(n-1)):0;return[["Count",f(n,0)],["Mean",f(mean,4)],["Median",f(med,4)],["Sample std. deviation",f(sd,4)],["Range",`${f(s[0])} – ${f(s[n-1])}`]]}},
+{id:"tip",e:"Tip = bill × tip % ÷ 100, total = bill + tip, and each person pays total ÷ number of people. Example: an $85 bill with a 15% tip for 2 people gives a tip of $12.75, a total of $97.75 and $48.88 each.",cat:"daily",t:"Tip & Bill Splitter",d:"Tip amount, total bill and the per-person share for a group.",
+ f:[{k:"bill",l:"Bill amount",v:85,min:0,max:1e7,s:.01},{k:"pct",l:"Tip (%)",v:15,min:0,max:50,s:1,rg:1},{k:"n",l:"People",v:2,min:1,max:100,s:1}],
+ calc:v=>{if(!(v.bill>=0)||!(v.n>=1))throw"Enter a bill and at least one person.";const tip=v.bill*v.pct/100,tot=v.bill+tip;return[["Tip",f(tip)],["Total",f(tot)],["Per person",f(tot/v.n)]]}},
+{id:"power",e:"Energy (kWh) = watts × hours per day × days ÷ 1000. Cost = kWh × price per kWh. Example: a 1,500 W appliance used 4 hours a day for 30 days uses 180 kWh, which costs $27 at $0.15 per kWh.",cat:"daily",t:"Electricity Cost",d:"Energy use and running cost of an appliance from its wattage.",
+ f:[{k:"w",l:"Appliance power (watts)",v:1500,min:0,max:100000,s:1},{k:"h",l:"Hours per day",v:4,min:0,max:24,s:.1,rg:1},{k:"d",l:"Days",v:30,min:1,max:366,s:1},{k:"r",l:"Price per kWh",v:0.15,min:0,max:10,s:.01}],
+ calc:v=>{if(!(v.w>=0)||!(v.h>=0&&v.h<=24)||!(v.d>0)||!(v.r>=0))throw"Check watts, hours (0–24), days and price.";const kwh=v.w*v.h*v.d/1000;return[["Energy used",f(kwh,2)+" kWh"],["Estimated cost",f(kwh*v.r)]]}},
+{id:"savings",e:"Monthly saving is found by solving: current × (1 + m)^N + payment × ((1 + m)^N − 1) ÷ m = target, where m = annual return ÷ 12 and N = total months. Example: starting with $5,000 and a 6% return, reaching $50,000 in 5 years needs about $620 a month.",cat:"finance",t:"Savings Goal Planner",d:"Monthly amount you need to save to reach a target.",
+ f:[{k:"tg",l:"Target amount",v:50000,min:0,max:1e9,s:100},{k:"cu",l:"Current savings",v:5000,min:0,max:1e9,s:100},{k:"y",l:"Years",v:5,min:1,max:60,s:1,rg:1},{k:"r",l:"Expected annual return (%)",v:6,min:0,max:30,s:.1,rg:1}],
+ calc:v=>{if(!(v.y>0))throw"Enter a valid number of years.";const N=v.y*12,m=v.r/1200,g=(1+m)**N;const pmt=m?(v.tg-v.cu*g)*m/(g-1):(v.tg-v.cu)/N;if(pmt<=0)return[["Monthly saving needed","0 (already on track)"]];return[["Monthly saving needed",f(pmt)],["Total contributed",f(pmt*N)],["Growth from returns",f(v.tg-v.cu-pmt*N)]]}},
+{id:"roi",e:"ROI = (amount returned − amount invested) ÷ amount invested × 100. Example: $10,000 invested and $13,500 returned gives a profit of $3,500 and an ROI of 35%.",cat:"business",t:"Return on Investment",d:"Net profit and ROI percentage from what you invested and got back.",
+ f:[{k:"inv",l:"Amount invested",v:10000,min:0,max:1e9,s:100},{k:"ret",l:"Amount returned",v:13500,min:0,max:1e9,s:100}],
+ calc:v=>{if(!(v.inv>0))throw"Investment must be greater than zero.";const p=v.ret-v.inv;return[["Net profit / loss",f(p)],["ROI",f(p/v.inv*100)+"%"]]}},
+{id:"breakeven",e:"Break-even units = fixed costs ÷ (selling price − variable cost per unit). Example: $8,000 in fixed costs, a $25 price and a $15 variable cost need 800 units sold to break even.",cat:"business",t:"Break-Even Point",d:"Units and revenue you need to cover fixed and variable costs.",
+ f:[{k:"fx",l:"Fixed costs (per month)",v:8000,min:0,max:1e9,s:100},{k:"p",l:"Selling price per unit",v:25,min:0,max:1e7,s:.01},{k:"vc",l:"Variable cost per unit",v:15,min:0,max:1e7,s:.01}],
+ calc:v=>{if(!(v.p>v.vc))throw"Selling price must be higher than variable cost per unit.";const u=Math.ceil(v.fx/(v.p-v.vc));return[["Break-even units",f(u,0)],["Break-even revenue",f(u*v.p)]]}},
+{id:"calorie",e:"BMR uses the Mifflin-St Jeor formula: for men, 10 × weight + 6.25 × height − 5 × age + 5; for women, the same but with −161 instead of +5. Maintenance calories (TDEE) = BMR × an activity factor. Example: a 30-year-old man, 75 kg and 175 cm, moderately active, needs about 2,630 kcal per day. These are estimates, not medical advice.",cat:"health",t:"Daily Calorie Needs",d:"Estimated maintenance calories (TDEE) from your age, size and activity.",
+ f:[{k:"sx",l:"Sex",t:"sel",v:"m",o:[["m","Male"],["f","Female"]]},{k:"age",l:"Age (years)",v:30,min:10,max:100,s:1},{k:"h",l:"Height (cm)",v:175,min:100,max:250,s:1},{k:"w",l:"Weight (kg)",v:75,min:30,max:300,s:.1},{k:"act",l:"Activity level",t:"sel",v:1.55,o:[[1.2,"Sedentary (little exercise)"],[1.375,"Light (1–3 days/week)"],[1.55,"Moderate (3–5 days/week)"],[1.725,"Very active (6–7 days/week)"]]}],
+ calc:v=>{if(!(v.age>0)||!(v.h>0)||!(v.w>0))throw"Enter age, height and weight.";const bmr=10*v.w+6.25*v.h-5*v.age+(v.sx==="m"?5:-161);const t=bmr*v.act;return[["BMR (resting)",f(bmr,0)+" kcal/day"],["Maintenance (TDEE)",f(t,0)+" kcal/day"],["Mild weight loss (−0.5 kg/week)",f(t-500,0)+" kcal/day"]]}},
+{id:"bodyfat",e:"This uses the US Navy tape method. For men: 86.010 × log10(waist − neck) − 70.041 × log10(height) + 36.76. For women, the formula uses waist + hip − neck with 163.205, 97.684 and −78.387. The result is an approximate estimate, not a medical diagnosis.",cat:"health",t:"Body Fat Estimator",d:"Estimated body fat percentage using the US Navy tape method.",
+ f:[{k:"sx",l:"Sex",t:"sel",v:"m",o:[["m","Male"],["f","Female"]]},{k:"h",l:"Height (cm)",v:175,min:100,max:250,s:.1},{k:"n",l:"Neck circumference (cm)",v:38,min:20,max:100,s:.1},{k:"wa",l:"Waist circumference (cm)",v:85,min:40,max:200,s:.1},{k:"hi",l:"Hip circumference (cm, women only)",v:95,min:40,max:200,s:.1}],
+ calc:v=>{let bf;if(v.sx==="m"){if(!(v.wa>v.n))throw"Waist must be larger than neck.";bf=86.01*Math.log10(v.wa-v.n)-70.041*Math.log10(v.h)+36.76}else{if(!(v.wa+v.hi-v.n>0))throw"Check waist, hip and neck values.";bf=163.205*Math.log10(v.wa+v.hi-v.n)-97.684*Math.log10(v.h)-78.387}return[["Estimated body fat",f(bf,1)+"%"]]}},
+{id:"duedate",e:"Due date = first day of your last period + 280 days (40 weeks). Example: a last period starting on 1 January 2026 gives an estimated due date of 8 October 2026. Only a doctor can confirm the date with an ultrasound.",cat:"health",t:"Pregnancy Due Date",d:"Estimated due date from the first day of your last menstrual period.",
+ f:[{k:"d",l:"First day of last period",t:"date",v:"2026-01-01"}],
+ calc:v=>{const t=pd(v.d)+280*DAY;return[["Estimated due date",new Date(t).toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})],["Method","Last period + 280 days (40 weeks)"]]}},
+{id:"pythagoras",e:"c = √(a² + b²), where a and b are the two shorter sides of a right triangle and c is the hypotenuse. Example: sides of 3 and 4 give a hypotenuse of 5.",cat:"math",t:"Pythagorean Theorem",d:"Hypotenuse of a right triangle from its two shorter sides.",
+ f:[{k:"a",l:"Side a",v:3,s:"any"},{k:"b",l:"Side b",v:4,s:"any"}],
+ calc:v=>{if(!(v.a>0&&v.b>0))throw"Both sides must be greater than zero.";return[["Hypotenuse (c)",f(Math.hypot(v.a,v.b),4)],["Area",f(v.a*v.b/2,4)]]}},
+{id:"circle",e:"Area = π × r², circumference = 2 × π × r and diameter = 2 × r. Example: a radius of 5 gives an area of 78.54 and a circumference of 31.42.",cat:"math",t:"Circle Calculator",d:"Area, circumference and diameter from the radius.",
+ f:[{k:"r",l:"Radius",v:5,min:0,max:1e9,s:"any"}],
+ calc:v=>{if(!(v.r>0))throw"Enter a radius greater than zero.";return[["Area",f(Math.PI*v.r*v.r,4)],["Circumference",f(2*Math.PI*v.r,4)],["Diameter",f(2*v.r,4)]]}},
+{id:"gpa",e:"GPA = sum of (grade points × credits) ÷ total credits. Example: an A (4.0) in a 3-credit course, a B (3.0) in a 3-credit course and a B+ (3.3) in a 3-credit course give a GPA of 3.43.",cat:"education",t:"GPA Calculator",d:"Weighted GPA from up to three course grades and credit hours.",
+ f:[{k:"g1",l:"Course 1 grade",t:"sel",v:4,o:GP},{k:"c1",l:"Course 1 credits",v:3,min:0,max:10,s:.5},{k:"g2",l:"Course 2 grade",t:"sel",v:3,o:GP},{k:"c2",l:"Course 2 credits",v:3,min:0,max:10,s:.5},{k:"g3",l:"Course 3 grade",t:"sel",v:3.3,o:GP},{k:"c3",l:"Course 3 credits",v:3,min:0,max:10,s:.5}],
+ calc:v=>{const cr=v.c1+v.c2+v.c3;if(!(cr>0))throw"Enter credit hours for at least one course.";const pts=v.g1*v.c1+v.g2*v.c2+v.g3*v.c3;return[["Weighted GPA",f(pts/cr,2)],["Total credits",f(cr,1)]]}},
+{id:"paint",e:"Liters = wall area × number of coats ÷ coverage per liter, plus 10% for waste. Tins are counted at 4 liters each. Example: 40 m² with 2 coats at 10 m² per liter needs 8.8 liters, so 3 tins.",cat:"construction",t:"Paint Calculator",d:"Liters and tins of paint needed for a wall area, including 10% waste.",
+ f:[{k:"a",l:"Wall area (m²)",v:40,min:0,max:10000,s:.1},{k:"c",l:"Number of coats",v:2,min:1,max:5,s:1,rg:1},{k:"cv",l:"Coverage (m² per liter)",v:10,min:1,max:30,s:.5}],
+ calc:v=>{if(!(v.a>0)||!(v.cv>0))throw"Enter a wall area and coverage.";const L=v.a*v.c/v.cv*1.1;return[["Paint needed",f(L,2)+" liters"],["4-liter tins",f(Math.ceil(L/4),0)]]}},
+{id:"adddays",e:"Result date = start date + number of days. Use a negative number to go back in time. Example: 1 January 2026 plus 90 days is 1 April 2026.",cat:"date",t:"Add Days to a Date",d:"Find the date after adding or subtracting a number of days.",
+ f:[{k:"d",l:"Start date",t:"date",v:"2026-01-01"},{k:"n",l:"Days to add (negative to subtract)",v:90,s:1}],
+ calc:v=>{if(!Number.isFinite(v.n))throw"Enter a number of days.";const t=pd(v.d)+Math.round(v.n)*DAY;return[["Result date",new Date(t).toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})]]}},
+{id:"workdays",e:"Counts Monday to Friday between two dates, including both dates, and leaves out Saturdays and Sundays. Example: 1 January to 31 March 2026 has 64 working days.",cat:"date",t:"Working Days Calculator",d:"Count Monday to Friday days between two dates, inclusive.",
+ f:[{k:"s",l:"Start date",t:"date",v:"2026-01-01"},{k:"e",l:"End date",t:"date",v:"2026-03-31"}],
+ calc:v=>{let a=pd(v.s),b=pd(v.e);if(b<a)[a,b]=[b,a];let w=0,tot=0;for(let t=a;t<=b;t+=DAY){tot++;const d=new Date(t).getUTCDay();if(d>0&&d<6)w++}return[["Working days (Mon–Fri)",f(w,0)],["Weekend days",f(tot-w,0)],["Total days inclusive",f(tot,0)]]}},
+{id:"weight",e:"Every weight unit is converted through kilograms: 1 lb = 0.45359237 kg, 1 oz = 0.0283495 kg and 1 g = 0.001 kg. Example: 70 kg equals about 154.32 pounds.",cat:"units",t:"Weight Converter",d:"Convert kilograms, grams, pounds and ounces.",
+ f:[{k:"val",l:"Value",v:70,s:"any"},{k:"from",l:"From",t:"sel",v:"kg",o:WU},{k:"to",l:"To",t:"sel",v:"lb",o:WU}],
+ calc:v=>{if(!Number.isFinite(v.val))throw"Enter a value to convert.";return[["Result",`${f(v.val*WF[v.from]/WF[v.to],6)} ${v.to}`]]}},
+{id:"temperature",e:"°F = °C × 9/5 + 32, °C = (°F − 32) × 5/9 and K = °C + 273.15. Example: 25 °C equals 77 °F.",cat:"units",t:"Temperature Converter",d:"Convert between Celsius, Fahrenheit and Kelvin.",
+ f:[{k:"val",l:"Value",v:25,s:"any"},{k:"from",l:"From",t:"sel",v:"C",o:[["C","Celsius"],["F","Fahrenheit"],["K","Kelvin"]]},{k:"to",l:"To",t:"sel",v:"F",o:[["C","Celsius"],["F","Fahrenheit"],["K","Kelvin"]]}],
+ calc:v=>{if(!Number.isFinite(v.val))throw"Enter a temperature.";const c=v.from==="C"?v.val:v.from==="F"?(v.val-32)*5/9:v.val-273.15;const r=v.to==="C"?c:v.to==="F"?c*9/5+32:c+273.15;return[["Result",`${f(r,2)} °${v.to}`]]}},
+{id:"fuel",e:"Fuel needed = distance ÷ km per liter. Trip cost = fuel needed × price per liter. Example: a 300 km trip in a car doing 14 km per liter needs about 21.43 liters, costing $34.29 at $1.60 per liter.",cat:"daily",t:"Fuel Cost Calculator",d:"Fuel needed and cost for a trip from your car's efficiency.",
+ f:[{k:"km",l:"Trip distance (km)",v:300,min:0,max:100000,s:1},{k:"eff",l:"Fuel efficiency (km per liter)",v:14,min:1,max:100,s:.1},{k:"pr",l:"Fuel price per liter",v:1.6,min:0,max:100,s:.01}],
+ calc:v=>{if(!(v.km>=0)||!(v.eff>0))throw"Enter a distance and efficiency above zero.";const L=v.km/v.eff;return[["Fuel needed",f(L,2)+" L"],["Trip cost",f(L*v.pr)],["Cost per km",f(v.pr/v.eff,3)]]}},
+{id:"afford",e:"Maximum loan = monthly payment × (1 − (1 + m)^−N) ÷ m, where m = annual rate ÷ 12 and N = total months. Example: a $1,500 monthly budget at 8.5% for 20 years supports a loan of about $172,800.",cat:"finance",t:"Loan Affordability",d:"How large a loan your monthly budget can support.",
+ f:[{k:"pay",l:"Monthly budget for loan payment",v:1500,min:0,max:1e7,s:10},{k:"r",l:"Annual interest rate (%)",v:8.5,min:0,max:40,s:.1,rg:1},{k:"y",l:"Tenure (years)",v:20,min:1,max:40,s:1,rg:1}],
+ calc:v=>{if(!(v.pay>0)||!(v.y>0)||v.r<0)throw"Enter a positive budget, rate and tenure.";const N=v.y*12,m=v.r/1200;const L=m?v.pay*(1-(1+m)**-N)/m:v.pay*N;return[["Maximum loan amount",f(L)],["Total paid over tenure",f(v.pay*N)]]}},
+{id:"salestax",e:"Tax = price × tax % ÷ 100, and total = price + tax. Example: a $100 item with 8% sales tax costs $108 in total.",cat:"daily",t:"Sales Tax Calculator",d:"Work out the tax amount and the total price including sales tax.",
+ f:[{k:"p",l:"Price (before tax)",v:100,min:0,max:1e9,s:.01},{k:"t",l:"Sales tax (%)",v:8,min:0,max:100,s:.1,rg:1}],
+ calc:v=>{if(!(v.p>=0)||!(v.t>=0))throw"Enter a valid price and tax rate.";const tax=v.p*v.t/100;return[["Tax amount",f(tax)],["Total with tax",f(v.p+tax)]]}},
+{id:"hourlypay",e:"Weekly pay = hourly rate × hours per week. Monthly pay ≈ weekly pay × weeks per year ÷ 12, and yearly pay = weekly pay × weeks per year. Example: $20 an hour for 40 hours a week gives $800 a week and $41,600 a year before tax.",cat:"business",t:"Hourly to Salary",d:"Convert an hourly wage into weekly, monthly and yearly pay.",
+ f:[{k:"h",l:"Hourly rate",v:20,min:0,max:1e6,s:.01},{k:"hw",l:"Hours per week",v:40,min:1,max:168,s:.5,rg:1},{k:"wk",l:"Weeks per year",v:52,min:1,max:52,s:1}],
+ calc:v=>{if(!(v.h>=0)||!(v.hw>0)||!(v.wk>0))throw"Enter a valid rate and hours.";const w=v.h*v.hw;return[["Weekly pay",f(w)],["Monthly pay (approx.)",f(w*v.wk/12)],["Yearly pay",f(w*v.wk)]]}},
+{id:"pctchange",e:"Percent change = (new value − old value) ÷ |old value| × 100. Example: going from 80 to 100 is an increase of 25%.",cat:"math",t:"Percentage Increase or Decrease",d:"Percent change from an old value to a new value.",
+ f:[{k:"o",l:"Old value",v:80,s:"any"},{k:"n",l:"New value",v:100,s:"any"}],
+ calc:v=>{if(!Number.isFinite(v.o)||!Number.isFinite(v.n))throw"Enter both values.";if(v.o===0)throw"Old value cannot be zero.";const c=(v.n-v.o)/Math.abs(v.o)*100;return[["Change",f(c)+"%"],["Difference",f(v.n-v.o)],["Direction",c>0?"Increase":c<0?"Decrease":"No change"]]}},
+{id:"idealweight",e:"Devine formula: 50 kg for men or 45.5 kg for women, plus 2.3 kg for every inch over 5 feet. Example: a man 175 cm tall (about 68.9 inches) has an ideal weight of about 70.5 kg. This is one estimate among several and not a medical target.",cat:"health",t:"Ideal Body Weight",d:"Estimated ideal body weight using the Devine formula.",
+ f:[{k:"sx",l:"Sex",t:"sel",v:"m",o:[["m","Male"],["f","Female"]]},{k:"h",l:"Height (cm)",v:175,min:100,max:250,s:1,rg:1}],
+ calc:v=>{if(!(v.h>0))throw"Enter a valid height.";const over=Math.max(0,v.h/2.54-60);const ib=(v.sx==="m"?50:45.5)+2.3*over;return[["Ideal body weight",f(ib,1)+" kg"],["Healthy range (±10%)",`${f(ib*.9,1)} – ${f(ib*1.1,1)} kg`]]}},
+{id:"water",e:"A common guide is 35 ml of water per kg of body weight, plus about 350 ml for every 30 minutes of exercise. Example: 70 kg with 30 minutes of activity needs about 2.8 liters a day. Needs change with climate, health and diet.",cat:"health",t:"Daily Water Intake",d:"Suggested daily water intake based on body weight and exercise.",
+ f:[{k:"w",l:"Weight (kg)",v:70,min:20,max:300,s:.1,rg:1},{k:"m",l:"Active minutes per day",v:30,min:0,max:600,s:5,rg:1}],
+ calc:v=>{if(!(v.w>0)||!(v.m>=0))throw"Enter weight and activity minutes.";const tot=v.w*35+v.m/30*350;return[["Water per day",f(tot/1000,2)+" liters"],["Glasses (250 ml)",f(tot/250,0)]]}},
+{id:"area",e:"Each unit is compared with square meters: 1 ft² = 0.09290304 m², 1 acre = 4,046.86 m² and so on. Example: 100 m² equals about 1,076.39 square feet.",cat:"units",t:"Area Converter",d:"Convert between square meters, square feet, acres and more.",
+ f:[{k:"val",l:"Value",v:100,s:"any"},{k:"from",l:"From",t:"sel",v:"m2",o:AO},{k:"to",l:"To",t:"sel",v:"ft2",o:AO}],calc:CV(AF)},
+{id:"speed",e:"Each speed is converted to meters per second first: 1 km/h = 1/3.6 m/s, 1 mph = 0.44704 m/s and 1 knot = 0.514444 m/s. Example: 60 km/h equals about 37.28 mph.",cat:"units",t:"Speed Converter",d:"Convert between km/h, mph, m/s and knots.",
+ f:[{k:"val",l:"Value",v:60,s:"any"},{k:"from",l:"From",t:"sel",v:"kmh",o:SO},{k:"to",l:"To",t:"sel",v:"mph",o:SO}],calc:CV(SF)},
+{id:"volume",e:"Each volume is converted through liters: 1 US gallon = 3.785 liters, 1 US cup = 0.2366 liters and 1 US fl oz = 0.02957 liters. Example: 1 liter equals about 4.23 US cups.",cat:"units",t:"Volume Converter",d:"Convert between liters, milliliters, gallons and cups.",
+ f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"l",o:VO},{k:"to",l:"To",t:"sel",v:"cup",o:VO}],calc:CV(VF)}
+];
+
+const PAGES={
+ about:["About Moosa Tech",`<h2>Who we are</h2><p>Moosa Tech is a free online calculator website. We build simple, accurate tools that help people make everyday decisions about money, health, math, construction, dates and units.</p><h2>Why we built it</h2><p>Many calculator sites are cluttered with pop-ups or ask for a sign-up. We wanted a clean place where anyone can get a reliable answer in seconds, on any phone or computer.</p><h2>How our calculators work</h2><p>Every calculator shows the formula it uses, a worked example and the units it expects. Calculations run in your browser, so the numbers you enter stay on your device.</p><h2>Our promise</h2><ul><li>Free to use, with no account needed.</li><li>Clear formulas, so you can check every result.</li><li>New tools and improvements added regularly.</li></ul>`],
+ contact:["Contact Us",`<p>We would love to hear from you. Send us a question, a bug report, or a request for a new calculator.</p><p><strong>Email:</strong> <a href="mailto:irehan0888@gmail.com">irehan0888@gmail.com</a></p><p><strong>WhatsApp:</strong> <a href="https://wa.me/923155333502" target="_blank" rel="noopener">+92 315 5333502</a></p><h2>Response time</h2><p>We usually reply within a few working days.</p>`],
+ privacy:["Privacy Policy",`<p><strong>Last updated:</strong> 17 December 2026</p><h2>Information we collect</h2><p>Moosa Tech does not require an account. Calculator inputs are processed in your browser and are not sent to our servers.</p><p>If you contact us by email or WhatsApp, we keep your message only as long as needed to reply to you.</p><h2>Local storage</h2><p>Favorites and recently used calculators are saved in your browser's local storage. You can remove them at any time by clearing your browser's site data.</p><h2>Advertising and cookies</h2><p>This site may show ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. Learn how Google uses data at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>, and manage personalized ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>.</p><p>Where required by law, visitors in the European Economic Area, the United Kingdom and Switzerland will see a consent message before personalized ads are shown.</p><h2>Third-party services</h2><p>The site loads fonts from Google Fonts, which follows Google's own privacy policy.</p><h2>Children</h2><p>Moosa Tech is not directed at children under 13, and we do not knowingly collect personal information from them.</p><h2>Your choices</h2><p>You can block or clear cookies in your browser, opt out of personalized ads, or stop using the site at any time.</p><h2>Changes to this policy</h2><p>We may update this policy from time to time. The date at the top shows when it last changed.</p><h2>Contact</h2><p>Questions about privacy: <a href="mailto:irehan0888@gmail.com">irehan0888@gmail.com</a></p>`],
+ terms:["Terms of Use",`<p><strong>Last updated:</strong> 17 December 2026</p><h2>Use of the calculators</h2><p>Our calculators are free to use for personal and business planning. Do not use the site in a way that harms it, overloads it, or interferes with other visitors.</p><h2>Not professional advice</h2><p>Results are for general information only. They are not financial, medical, legal, or engineering advice. Please check important decisions with a qualified professional.</p><h2>Accuracy</h2><p>We work hard to keep formulas correct, but we cannot guarantee that every result is error-free or suitable for your situation. Check important figures before you rely on them.</p><h2>Intellectual property</h2><p>The design, text and code of this site belong to Moosa Tech. Standard formulas, such as those for interest or BMI, are common knowledge and may be used freely.</p><h2>Advertising</h2><p>The site may display third-party advertisements. We are not responsible for the content of those ads or the sites they link to.</p><h2>Disclaimer and liability</h2><p>The site is provided as is, without warranties of any kind. To the extent permitted by law, Moosa Tech is not liable for losses arising from the use of the calculators.</p><h2>Changes</h2><p>We may update these terms or any calculator at any time. Continued use of the site means you accept the updated terms.</p><h2>Contact</h2><p>Questions about these terms: <a href="mailto:irehan0888@gmail.com">irehan0888@gmail.com</a></p>`]
+};
+
+let store={fav:[],rec:[]};
+try{store.fav=JSON.parse(localStorage.getItem("ch_fav")||"[]");store.rec=JSON.parse(localStorage.getItem("ch_rec")||"[]")}catch{}
+const persist=()=>{try{localStorage.setItem("ch_fav",JSON.stringify(store.fav));localStorage.setItem("ch_rec",JSON.stringify(store.rec))}catch{}};
+
+const $=s=>document.querySelector(s);
+const app=$("#app");
+let cat="",tt;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function setMeta(title,desc){document.title=title;document.querySelector('meta[name="description"]').content=desc.slice(0,160)}
+const card=c=>`<a class="card" href="/calc/${c.id}"><span class="ic" aria-hidden="true">${CAT[c.cat].i}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></a>`;
+
+const SLIDES=[
+ {k:"Free for everyone",h:"Accurate calculators for everyday decisions",p:"Loans, health, math, construction and more. Instant results, no sign-up needed.",c:"Browse all tools",d:""},
+ {k:"Money matters",h:"Plan loans and savings with confidence",p:"EMI, savings goals, compound interest and discounts, calculated in seconds.",c:"Finance tools",d:"finance"},
+ {k:"Health and fitness",h:"Know your numbers",p:"BMI, calorie needs, body fat and ideal weight, with clear results.",c:"Health tools",d:"health"},
+ {k:"Build and convert",h:"From measurements to conversions",p:"Concrete, paint, area, speed and volume, made simple.",c:"Unit and build tools",d:"units"}
+];
+function heroHTML(){return `<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured tools"><div class="slides">${SLIDES.map((s,i)=>`<div class="slide${i?"":" on"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}"><span class="tag">${esc(s.k)}</span><h1>${esc(s.h)}</h1><p>${esc(s.p)}</p><button class="btn hbtn" data-c="${s.d}">${esc(s.c)}</button></div>`).join("")}</div><div class="sctl"><button class="sarr" id="sprev" aria-label="Previous slide">&#8249;</button><div class="dots">${SLIDES.map((_,i)=>`<button class="dot${i?"":" on"}" data-i="${i}" aria-label="Go to slide ${i+1}"></button>`).join("")}</div><button class="sarr" id="snext" aria-label="Next slide">&#8250;</button></div></section>`}
+let sIdx=0,sTimer=null;
+function showSlide(i){const sl=document.querySelectorAll(".slide"),dt=document.querySelectorAll(".dot");if(!sl.length)return;sIdx=(i+sl.length)%sl.length;sl.forEach((el,j)=>el.classList.toggle("on",j===sIdx));dt.forEach((el,j)=>el.classList.toggle("on",j===sIdx))}
+function restart(){clearInterval(sTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;sTimer=setInterval(()=>{if(!$("#hero")){clearInterval(sTimer);return}showSlide(sIdx+1)},6000)}
+function bindSlider(){clearInterval(sTimer);const h=$("#hero");if(!h)return;showSlide(0);restart();
+  $("#sprev").onclick=()=>{showSlide(sIdx-1);restart()};
+  $("#snext").onclick=()=>{showSlide(sIdx+1);restart()};
+  h.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{showSlide(+d.dataset.i);restart()});
+  h.onmouseenter=()=>clearInterval(sTimer);h.onmouseleave=restart;}
+
+const SEO_HTML=`<section class="panel" style="margin-top:32px"><h2 style="font-size:1.2rem">Free online calculators for everyday life</h2><p class="lead" style="margin:10px 0 0">Moosa Tech brings together calculators for loans, savings, health, math, construction, dates and unit conversions in one simple website. Every tool is free, works on phones and computers, and needs no sign-up.</p><p class="lead" style="margin:10px 0 0">Our finance calculators show monthly loan payments, interest and savings goals. Health tools estimate BMI, daily calorie needs and ideal body weight, in metric or imperial units. Math and construction tools help with percentages, areas, paint and concrete.</p><p class="lead" style="margin:10px 0 0">Each calculator explains its formula and gives a worked example, so you can understand the result and check it yourself. Choose a category above or search for a tool to get started.</p></section>`;
+function home(){
+  setMeta("Moosa Tech – Free Online Calculators","Free, accurate online calculators for finance, health, math, construction, dates, units and more.");
+  const q=$("#q").value.trim().toLowerCase();
+  const list=C.filter(c=>(!cat||c.cat===cat)&&(!q||(c.t+" "+c.d+" "+CAT[c.cat].n).toLowerCase().includes(q)));
+  const show=!q&&!cat;
+  const favs=C.filter(c=>store.fav.includes(c.id));
+  const rec=store.rec.map(id=>C.find(c=>c.id===id)).filter(Boolean);
+  app.innerHTML=(show?heroHTML():"")+
+  `<div class="chips" role="group" aria-label="Filter by category"><button class="chip${cat===""?" on":""}" data-c="">All</button>${CATS.map(([id,n])=>`<button class="chip${cat===id?" on":""}" data-c="${id}">${n}</button>`).join("")}</div>`+
+  (show&&favs.length?`<h2 class="sec">Favorites</h2><div class="grid">${favs.map(card).join("")}</div>`:"")+
+  (show&&rec.length?`<h2 class="sec">Recently used</h2><div class="grid">${rec.map(card).join("")}</div>`:"")+
+  `<h2 class="sec">${show?"All calculators":"Results"} (${list.length})</h2>`+
+  (list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<p class="empty">No calculators match “${esc(q)}”. Try another word.</p>`);
+app.insertAdjacentHTML("beforeend",show?SEO_HTML:"");
+bindSlider();
+}
+
+function page(k){
+  const [t,d]=PAGES[k];setMeta(t+" | Moosa Tech",d.replace(/<[^>]+>/g,""));
+  app.innerHTML=`<article class="panel page"><a class="back" href="/">← Back to calculators</a><h1>${t}</h1><div class="lead page-body" style="margin-top:14px">${d}</div></article>`;
+}
+
+function calc(c){
+  store.rec=[c.id,...store.rec.filter(x=>x!==c.id)].slice(0,6);persist();
+  setMeta(`${c.t} Calculator | Moosa Tech`,c.d);
+  const hist=[];let last=null;
+  const isFav=()=>store.fav.includes(c.id);
+  const fieldHTML=x=>{
+    if(x.t==="sel")return `<label for="in-${x.k}">${esc(x.l)}</label><select id="in-${x.k}">${x.o.map(([a,b])=>`<option value="${esc(a)}"${a==x.v?" selected":""}>${esc(b)}</option>`).join("")}</select>`;
+    if(x.t==="date"||x.t==="text")return `<label for="in-${x.k}">${esc(x.l)}</label><input id="in-${x.k}" type="${x.t==="date"?"date":"text"}" value="${esc(x.v)}"${x.ph?` placeholder="${esc(x.ph)}"`:""}>`;
+    let h=`<label for="in-${x.k}">${esc(x.l)}${x.rg?`<span class="rv" id="rv-${x.k}">${x.v}</span>`:""}</label><input id="in-${x.k}" type="number" value="${x.v}" min="${x.min??""}" max="${x.max??""}" step="${x.s||"any"}">`;
+    if(x.rg)h+=`<input id="rg-${x.k}" type="range" min="${x.min}" max="${x.max}" step="${x.s||1}" value="${x.v}" aria-label="${esc(x.l)} slider">`;
+    return h;
+  };
+  const fields=c.f.map(x=>`<div class="fw" data-w="${x.w||""}">${fieldHTML(x)}</div>`).join("");
+  app.innerHTML=`<a class="back" href="/">← All calculators</a>
+  <div class="kicker">${CAT[c.cat].n}</div>
+  <h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">${esc(c.t)}</h1>
+  <p class="lead">${esc(c.d)}</p>
+  <div class="wrap">
+    <section class="panel">
+      <div id="fields">${fields}</div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="btns">
+        <button class="btn p" id="save">Save to history</button>
+        <button class="btn" id="reset">Reset</button>
+        <button class="btn" id="copy">Copy result</button>
+        <button class="btn" id="share">Share</button>
+        <button class="btn" id="fav" aria-pressed="${isFav()}">${isFav()?"★ Favorited":"☆ Favorite"}</button>
+      </div>
+    </section>
+    <div>
+      <section class="panel"><div class="res" id="res" aria-live="polite"></div></section>
+      <section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">History</h2><ol class="hist" id="hist"><li>No saved results yet.</li></ol></section>
+    </div>
+  </div><section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">How this calculator works</h2><p class="lead" style="margin:10px 0 0">${esc(c.e||"")}</p></section>`;
+  function read(){const v={};c.f.forEach(x=>{const raw=$("#in-"+x.k).value;v[x.k]=x.t==="sel"?(raw!==""&&!isNaN(+raw)?+raw:raw):(x.t==="date"||x.t==="text")?raw:(raw===""?NaN:+raw)});return v}
+  function applyWhen(){c.f.forEach(x=>{if(!x.w)return;const [k,val]=x.w.split("=");const el=document.querySelector("#in-"+k);const on=!!el&&String(el.value)===val;document.querySelector("#in-"+x.k).closest(".fw").style.display=on?"":"none"})}
+  function run(){
+    applyWhen();try{last=c.calc(read());$("#err").textContent="";$("#res").innerHTML=last.map(([l,v])=>`<div class="r"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("")}
+    catch(e){last=null;$("#err").textContent=typeof e==="string"?e:"Please check your inputs.";$("#res").innerHTML=""}
+  }
+  c.f.forEach(x=>{
+    const n=$("#in-"+x.k);n.addEventListener("input",run);n.addEventListener("change",run);
+    if(x.rg){const r=$("#rg-"+x.k);
+      n.addEventListener("input",()=>{r.value=n.value;$("#rv-"+x.k).textContent=n.value});
+      r.addEventListener("input",()=>{n.value=r.value;$("#rv-"+x.k).textContent=r.value;run()});}
+  });
+  const renderHist=()=>{$("#hist").innerHTML=hist.length?hist.map(h=>`<li>${esc(h)}</li>`).join(""):"<li>No saved results yet.</li>"};
+  $("#save").onclick=()=>{if(!last){toast("Enter valid inputs first");return}hist.unshift(`${last[0][1]}  ·  ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`);hist.splice(8);renderHist();toast("Saved to history")};
+  $("#reset").onclick=()=>{c.f.forEach(x=>{$("#in-"+x.k).value=x.v;if(x.rg){$("#rg-"+x.k).value=x.v;$("#rv-"+x.k).textContent=x.v}});run();toast("Reset to defaults")};
+  $("#copy").onclick=async()=>{if(!last){toast("No result to copy yet");return}const text=c.t+"\n"+last.map(([l,v])=>l+": "+v).join("\n");try{await navigator.clipboard.writeText(text);toast("Result copied")}catch{toast("Copy is not available here")}};
+  $("#share").onclick=async()=>{const url=location.href;try{if(navigator.share){await navigator.share({title:c.t+" | Moosa Tech",text:c.d,url})}else{await navigator.clipboard.writeText(url);toast("Link copied")}}catch{}};
+  $("#fav").onclick=()=>{store.fav=isFav()?store.fav.filter(x=>x!==c.id):[...store.fav,c.id];persist();const on=isFav();$("#fav").textContent=on?"★ Favorited":"☆ Favorite";$("#fav").setAttribute("aria-pressed",on);toast(on?"Added to favorites":"Removed from favorites")};
+  run();
+}
+
+function route(){
+  const h=location.hash?decodeURIComponent(location.hash.slice(1)):(window.__route||"");
+  window.scrollTo(0,0);
+  if(h.startsWith("calc/")){const c=C.find(x=>x.id===h.slice(5));if(c)return calc(c)}
+  if(h.startsWith("page/")&&PAGES[h.slice(5)])return page(h.slice(5));
+  home();
+}
+
+$("#app").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;home()}});
+$("#q").addEventListener("input",()=>{if(window.__route){location.href="/";return}if(location.hash.length>1)location.hash="";else home()});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
