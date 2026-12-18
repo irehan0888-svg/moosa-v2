@@ -63,8 +63,6 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;font-weight:600}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .page p{max-width:68ch}
-footer{border-top:1px solid var(--line);background:#fff;padding:22px clamp(16px,4vw,40px);padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
-footer a{color:var(--navy);margin-right:16px;text-decoration:none;font-weight:600}
 .slides{display:grid}
 .slide{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
@@ -81,6 +79,19 @@ footer a{color:var(--navy);margin-right:16px;text-decoration:none;font-weight:60
 .page ul{padding-left:20px;color:var(--muted)}
 .page li{margin:6px 0}
 .page p{margin:10px 0}
+.ft{background:linear-gradient(135deg,#0b2559 0%,#14387f 100%);color:#c9d6f2;margin-top:48px;font-size:.92rem}
+.ft-in{max-width:1200px;margin:0 auto;padding:44px clamp(16px,4vw,40px) 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.ft h3{font-family:"Fraunces",Georgia,serif;color:#fff;font-size:1rem;margin:0 0 12px}
+.ft p{margin:0 0 10px;line-height:1.6}
+.ft-logo{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.4rem;color:#fff;margin-bottom:10px}
+.ft-logo span{color:#8fb8ff}
+.ft-col{display:flex;flex-direction:column;gap:9px}
+.ft a{color:#c9d6f2;text-decoration:none}
+.ft a:hover{color:#fff;text-decoration:underline}
+.ft-mail a{color:#8fb8ff}
+.ft-bottom{max-width:1200px;margin:0 auto;padding:18px clamp(16px,4vw,40px) calc(26px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.85rem;color:#9fb4dd}
+@media(max-width:820px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:480px){.ft-in{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="canonical" href="/terms">
@@ -97,9 +108,18 @@ footer a{color:var(--navy);margin-right:16px;text-decoration:none;font-weight:60
   <nav aria-label="Main"><a href="/about">About</a><a href="/contact">Contact</a></nav>
 </header>
 <main id="app"></main>
-<footer>
-  <div>© 2026 Moosa Tech. Results are for planning and general information.</div>
-  <div style="margin-top:10px"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+<footer class="ft">
+ <div class="ft-in">
+  <div class="ft-brand">
+   <div class="ft-logo">Moosa<span>Tech</span></div>
+   <p>Free, accurate online calculators for money, health, math, construction and everyday life. No sign-up needed.</p>
+   <p class="ft-mail"><a href="mailto:irehan0888@gmail.com">irehan0888@gmail.com</a><br><a href="https://wa.me/923155333502" target="_blank" rel="noopener">WhatsApp +92 315 5333502</a></p>
+  </div>
+  <nav class="ft-col" aria-label="Popular calculators"><h3>Popular tools</h3><a href="/calc/emi">Loan EMI</a><a href="/calc/bmi">BMI Calculator</a><a href="/calc/percent">Percentage</a><a href="/calc/datediff">Date Difference</a><a href="/calc/units">Length Converter</a><a href="/calc/tip">Tip Splitter</a></nav>
+  <nav class="ft-col" aria-label="Company"><h3>Company</h3><a href="/">All Calculators</a><a href="/about">About Us</a><a href="/contact">Contact Us</a></nav>
+  <nav class="ft-col" aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></nav>
+ </div>
+ <div class="ft-bottom"><span>© 2026 Moosa Tech. All rights reserved.</span><span>Results are for general information, not professional advice.</span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
