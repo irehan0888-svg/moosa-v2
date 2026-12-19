@@ -126,6 +126,17 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 .btn.p:hover{filter:brightness(1.08)}
 .r b{background:linear-gradient(135deg,#0b2559,#1e4fb8);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
+.cgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ccard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.cc-name{font-weight:700;color:var(--navy)}
+.cc-time{font-family:"Fraunces",Georgia,serif;font-size:1.5rem;color:var(--navy);margin-top:4px;font-variant-numeric:tabular-nums}
+.cc-date{color:var(--muted);font-size:.88rem}
+.cc-diff{margin-top:6px;font-size:.85rem;color:#0f766e;font-weight:600}
+.now{display:inline-flex;align-items:center;gap:8px;background:#eef3ff;color:var(--navy);border:1px solid #d9e4fb;border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#0f766e;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,118,110,.5)}70%{box-shadow:0 0 0 8px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+@media (max-width:600px){.now .nd{display:none}}
+@media (prefers-reduced-motion:reduce){.dot-live{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="canonical" href="/calc/workdays">
@@ -139,6 +150,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 <header class="top">
   <a class="brand" href="/"><span class="mark">M</span>Moosa<span>Tech</span></a>
   <input id="q" type="search" placeholder="Search calculators" aria-label="Search calculators">
+  <div class="now" id="now" title="Current time in Pakistan (PKT)" aria-label="Current time in Pakistan"></div>
   <nav aria-label="Main"><a href="/about">About</a><a href="/contact">Contact</a></nav>
 </header>
 <main id="app"></main>
@@ -313,7 +325,9 @@ const C=[
 {id:"pksavings",u:"بچت اور منافع کیلکولیٹر",e:"Profit uses monthly compounding: final amount = deposit × (1 + annual rate ÷ 12 ÷ 100) to the power of months. Profit = final amount − deposit. Example: 100,000 PKR at 10% per year for 12 months gives a profit of about 10,471 PKR. Actual bank or profit-scheme returns can differ, so confirm the rate with your bank.",cat:"pk",t:"Savings Profit Calculator (PKR)",d:"Estimate profit and maturity amount on a savings deposit in Pakistani rupees.",f:[{k:"p",l:"Deposit amount (PKR)",v:100000,min:0,max:1e12,s:"any"},{k:"r",l:"Annual profit rate (%)",v:10,min:0,max:100,s:.1,rg:1},{k:"m",l:"Duration (months)",v:12,min:1,max:600,s:1,rg:1}],calc:v=>{if(!(v.p>=0)||!(v.m>0)||v.r<0)throw"Enter a valid deposit, rate and duration.";const A=v.p*(1+v.r/1200)**v.m;return[["Maturity amount (PKR)",f(A)],["Profit earned (PKR)",f(A-v.p)]]}},
 {id:"electricity",u:"بجلی کا بل کیلکولیٹر",e:"Estimated bill = (units × rate per unit + fixed charges) × (1 + tax %). Real bills use slab tariffs, fuel adjustment and other charges, so use the rate and charges printed on your own bill for the most accurate estimate. Example: 300 units at 50 PKR per unit, 200 PKR fixed charges and 18% tax gives about 17,936 PKR.",cat:"pk",t:"Electricity Bill Estimator (PKR)",d:"Estimate your electricity bill from units used, rate per unit, fixed charges and tax.",f:[{k:"u",l:"Units used (kWh)",v:300,min:0,max:100000,s:"any"},{k:"rate",l:"Rate per unit (PKR)",v:50,min:0,max:10000,s:"any"},{k:"fx",l:"Fixed charges (PKR)",v:200,min:0,max:1e6,s:"any"},{k:"tx",l:"Tax (%)",v:18,min:0,max:100,s:.1,rg:1}],calc:v=>{if(!(v.u>=0)||!(v.rate>=0)||!(v.fx>=0)||!(v.tx>=0))throw"Enter valid units, rate, charges and tax.";const energy=v.u*v.rate;const total=(energy+v.fx)*(1+v.tx/100);return[["Energy charges (PKR)",f(energy)],["Estimated total bill (PKR)",f(total)]]}},
 {id:"land",u:"مرلہ اور کنال کنورٹر",e:"Pakistani land is commonly measured in marla and kanal. 1 marla = 272.25 square feet, and 1 kanal = 20 marla = 5,445 square feet. Example: 10 marla equals 2,722.5 square feet, or about 252.93 square meters. Local sizes can vary by area, so confirm with your records.",cat:"pk",t:"Marla and Kanal Converter",d:"Convert land area between marla, kanal, square feet, square yards, square meters and acres.",f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"marla",o:LO},{k:"to",l:"To",t:"sel",v:"sqft",o:LO}],calc:CV(LF)},
-{id:"amountwords",u:"رقم الفاظ میں",e:"Converts an amount into words using the South Asian system: hundred, thousand, lakh and crore. Useful for cheques and receipts. Example: 1,234,567 becomes Twelve Lakh Thirty Four Thousand Five Hundred and Sixty Seven Rupees. Check the wording before using it on an official document.",cat:"pk",t:"Amount in Words (PKR)",d:"Write any rupee amount in words for cheques, receipts and invoices.",f:[{k:"a",l:"Amount (PKR)",v:250000,min:0,max:999999999,s:"any"}],calc:v=>{if(!(v.a>=0))throw"Enter a valid amount.";if(v.a>999999999)throw"Amount is too large (maximum 99 crore).";const paisa=Math.round(v.a*100);const rup=Math.floor(paisa/100),p=paisa%100;return[["In words",`Rupees ${numWords(rup)}${p?" and "+below1000(p)+" Paisa":""} Only`]]}}
+{id:"amountwords",u:"رقم الفاظ میں",e:"Converts an amount into words using the South Asian system: hundred, thousand, lakh and crore. Useful for cheques and receipts. Example: 1,234,567 becomes Twelve Lakh Thirty Four Thousand Five Hundred and Sixty Seven Rupees. Check the wording before using it on an official document.",cat:"pk",t:"Amount in Words (PKR)",d:"Write any rupee amount in words for cheques, receipts and invoices.",f:[{k:"a",l:"Amount (PKR)",v:250000,min:0,max:999999999,s:"any"}],calc:v=>{if(!(v.a>=0))throw"Enter a valid amount.";if(v.a>999999999)throw"Amount is too large (maximum 99 crore).";const paisa=Math.round(v.a*100);const rup=Math.floor(paisa/100),p=paisa%100;return[["In words",`Rupees ${numWords(rup)}${p?" and "+below1000(p)+" Paisa":""} Only`]]}},
+{id:"fee",u:"فیس کیلکولیٹر",e:"Fee = amount × fee % ÷ 100. Total with fee = amount + fee. Amount after fee = amount − fee. Example: on 59,000 PKR at 2.5%, the fee is 1,475 PKR, so the total is 60,475 PKR. The comparison shows the fee at 2.3%, 2.5% and 3.0% side by side. Payment gateways and wallets may have their own rules, so confirm the exact fee before you pay.",cat:"finance",t:"Payment Fee Calculator (PKR)",d:"Calculate the fee on any amount at your rate, and compare fees at 2.3%, 2.5% and 3.0%.",f:[{k:"a",l:"Amount (PKR)",v:59000,min:0,max:1e12,s:"any"},{k:"r",l:"Fee rate (%)",v:2.5,min:0,max:100,s:.1,rg:1}],calc:v=>{if(!(v.a>=0)||!(v.r>=0))throw"Enter a valid amount and fee rate.";const fee=v.a*v.r/100;const cmp=[2.3,2.5,3.0].map(x=>["Fee at "+x.toFixed(1)+"%",f(v.a*x/100)+" PKR"]);return [["Fee at your rate ("+v.r+"%)",f(fee)+" PKR"],["Total with fee",f(v.a+fee)+" PKR"],["Amount after fee",f(v.a-fee)+" PKR"]].concat(cmp)}},
+{id:"clock",u:"عالمی گھڑی",e:"Times come from your device clock and the browser's time zone database, so daylight saving time is handled automatically. Differences from Pakistan time are calculated live. If your device clock is wrong, the times shown will be wrong too.",cat:"live",t:"World Clock and Time Zones",d:"Live time, date and day for 32 countries, with the difference from Pakistan time.",f:[],calc:()=>[],live:"clock"}
 ];
 
 const PAGES={
@@ -379,7 +393,18 @@ function liveView(c){
   setMeta(c.t+" | Moosa Tech",c.d);
   const isCur=c.live==="currency";
   app.innerHTML=`<a class="back" href="/">← All calculators</a><div class="kicker">${CAT[c.cat].n}</div><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">${esc(c.t)}</h1>${c.u?`<p class="ur" dir="rtl" lang="ur">${esc(c.u)}</p>`:""}<p class="lead">${esc(c.d)}</p><section class="panel"><div id="lbody"><p class="empty">Loading live data...</p></div></section><section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">How this works</h2><p class="lead" style="margin:10px 0 0">${esc(c.e)}</p><p class="lead" style="margin:10px 0 0"><strong>Disclaimer:</strong> Figures are indicative and may be delayed. Check your bank, exchange or trading platform before any transaction. Nothing on this page is financial or trading advice.</p></section>`;
-  if(isCur)loadCurrency();else loadCrypto();
+  if(isCur)loadCurrency();else if(c.live==="clock")loadClock();else loadCrypto();
+}
+const CLOCKS=[["Pakistan","Asia/Karachi"],["Saudi Arabia","Asia/Riyadh"],["United Arab Emirates","Asia/Dubai"],["Qatar","Asia/Qatar"],["Kuwait","Asia/Kuwait"],["Oman","Asia/Muscat"],["Bahrain","Asia/Bahrain"],["India","Asia/Kolkata"],["Bangladesh","Asia/Dhaka"],["Afghanistan","Asia/Kabul"],["China","Asia/Shanghai"],["Japan","Asia/Tokyo"],["Singapore","Asia/Singapore"],["Malaysia","Asia/Kuala_Lumpur"],["Turkey","Europe/Istanbul"],["Egypt","Africa/Cairo"],["South Africa","Africa/Johannesburg"],["Nigeria","Africa/Lagos"],["United Kingdom","Europe/London"],["Germany","Europe/Berlin"],["France","Europe/Paris"],["Netherlands","Europe/Amsterdam"],["Norway","Europe/Oslo"],["Russia (Moscow)","Europe/Moscow"],["USA (New York)","America/New_York"],["USA (Chicago)","America/Chicago"],["USA (Los Angeles)","America/Los_Angeles"],["Canada (Toronto)","America/Toronto"],["Brazil (São Paulo)","America/Sao_Paulo"],["Australia (Sydney)","Australia/Sydney"],["New Zealand (Auckland)","Pacific/Auckland"]];
+function tzOff(tz){const d=new Date();const a=new Date(d.toLocaleString("en-US",{timeZone:tz}));const b=new Date(d.toLocaleString("en-US",{timeZone:"UTC"}));return (a-b)/60000}
+function diffText(tz,pk){const diff=(tzOff(tz)-pk)/60;if(Math.abs(diff)<0.01)return "Same time as Pakistan";const n=Math.abs(diff);const amt=n===1?"1 hour":n+" hours";return amt+(diff>0?" ahead":" behind")+" of Pakistan"}
+function loadClock(){
+  const box=$("#lbody");
+  const pk=tzOff("Asia/Karachi");
+  box.innerHTML=`<input id="csearch" type="search" placeholder="Search country or city" aria-label="Search country" style="margin-bottom:16px"><div class="cgrid2">${CLOCKS.map((c,i)=>`<div class="ccard" data-i="${i}"><div class="cc-name">${esc(c[0])}</div><div class="cc-time" id="ct${i}">--:--:--</div><div class="cc-date" id="cd${i}"></div><div class="cc-diff">${diffText(c[1],pk)}</div></div>`).join("")}</div><p class="lead" style="margin:14px 0 0">Times use your device clock and the browser's time zone data, so daylight saving changes are handled automatically. Differences are compared with Pakistan time.</p>`;
+  $("#csearch").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".ccard").forEach(el=>{const n=CLOCKS[el.dataset.i][0].toLowerCase();el.style.display=!q||n.includes(q)?"":"none"})});
+  const tick=()=>{if(!$("#lbody")){clearInterval(liveTimer);return}const now=new Date();CLOCKS.forEach((c,i)=>{const t=$("#ct"+i),d=$("#cd"+i);if(t)t.textContent=now.toLocaleTimeString("en-US",{timeZone:c[1],hour:"numeric",minute:"2-digit",second:"2-digit"});if(d)d.textContent=now.toLocaleDateString("en-US",{timeZone:c[1],weekday:"long",day:"numeric",month:"long",year:"numeric"})})};
+  tick();clearInterval(liveTimer);liveTimer=setInterval(tick,1000);
 }
 let liveRates=null,liveTimer=null;
 async function loadCurrency(){
@@ -481,6 +506,7 @@ function route(){
 
 $("#app").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;home()}});
 $("#q").addEventListener("input",()=>{if(window.__route){location.href="/";return}if(location.hash.length>1)location.hash="";else home()});
+(function(){const el=document.getElementById("now");if(!el)return;const tick=()=>{const n=new Date();el.innerHTML='<span class="dot-live"></span><span>'+esc(n.toLocaleTimeString("en-US",{timeZone:"Asia/Karachi",hour:"numeric",minute:"2-digit",second:"2-digit"}))+'</span><span class="nd">· '+esc(n.toLocaleDateString("en-US",{timeZone:"Asia/Karachi",weekday:"short",day:"numeric",month:"short",year:"numeric"}))+' · PKT</span>'};tick();setInterval(tick,1000)})();
 window.addEventListener("hashchange",route);
 route();
 </script>
