@@ -92,6 +92,40 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 .ft-bottom{max-width:1200px;margin:0 auto;padding:18px clamp(16px,4vw,40px) calc(26px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.85rem;color:#9fb4dd}
 @media(max-width:820px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media(max-width:480px){.ft-in{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cgrid label{display:block}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{color:var(--navy);font-weight:700}
+.up{color:#0f766e;font-weight:600}.down{color:#b42318;font-weight:600}
+.sym{color:var(--muted);font-size:.85rem}
+.ur{font-family:"Urdu Typesetting","Noto Nastaliq Urdu","Jameel Noori Nastaliq",serif;font-size:1.3rem;line-height:2;color:var(--blue);margin:2px 0 6px;text-align:right}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feat b{display:block;color:var(--navy);margin-bottom:4px}
+.feat span{color:var(--muted);font-size:.9rem}
+.hero{background:radial-gradient(circle at 88% 15%,rgba(143,184,255,.38),transparent 46%),linear-gradient(120deg,#0b2559 0%,#1a3f8f 70%,#2b5fd1 100%);box-shadow:0 30px 60px -30px rgba(11,37,89,.55)}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem)}
+.top{box-shadow:0 10px 30px -22px rgba(11,37,89,.5)}
+.mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1e4fb8,#8fb8ff);color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1rem;margin-right:9px;vertical-align:middle}
+.chip.on{background:linear-gradient(135deg,#0b2559,#1e4fb8);border-color:transparent}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 26px}
+.qk{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;color:var(--navy);font-weight:600;text-decoration:none;box-shadow:0 6px 16px -12px rgba(11,37,89,.45);transition:transform .2s,border-color .2s}
+.qk:hover{border-color:var(--blue);transform:translateY(-1px);text-decoration:none}
+.card{border-radius:20px;position:relative;overflow:hidden;animation:fadeUp .5s ease both}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1e4fb8,#8fb8ff);opacity:0;transition:opacity .25s}
+.card:hover::before{opacity:1}
+.card:hover{box-shadow:0 22px 40px -22px rgba(11,37,89,.4)}
+.grid .card:nth-child(2){animation-delay:.03s}.grid .card:nth-child(3){animation-delay:.06s}.grid .card:nth-child(4){animation-delay:.09s}
+.grid .card:nth-child(5){animation-delay:.12s}.grid .card:nth-child(6){animation-delay:.15s}.grid .card:nth-child(7){animation-delay:.18s}
+.grid .card:nth-child(8){animation-delay:.21s}.grid .card:nth-child(9){animation-delay:.24s}.grid .card:nth-child(10){animation-delay:.27s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{box-shadow:0 1px 2px rgba(11,37,89,.04),0 18px 40px -28px rgba(11,37,89,.25)}
+.btn.p{background:linear-gradient(135deg,#0b2559,#1e4fb8);border-color:transparent;box-shadow:0 10px 22px -12px rgba(11,37,89,.7)}
+.btn.p:hover{filter:brightness(1.08)}
+.r b{background:linear-gradient(135deg,#0b2559,#1e4fb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="canonical" href="/calc/pythagoras">
@@ -103,7 +137,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">Moosa<span>Tech</span></a>
+  <a class="brand" href="/"><span class="mark">M</span>Moosa<span>Tech</span></a>
   <input id="q" type="search" placeholder="Search calculators" aria-label="Search calculators">
   <nav aria-label="Main"><a href="/about">About</a><a href="/contact">Contact</a></nav>
 </header>
@@ -125,7 +159,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 
 <script>window.__route="calc/pythagoras";</script>
 <script>
-const CATS=[["finance","Finance","$"],["business","Business","B"],["math","Math","∑"],["health","Health","♥"],["education","Education","E"],["construction","Construction","⌂"],["date","Date & Time","◷"],["units","Unit Conversion","↔"],["stats","Statistics","σ"],["daily","Daily Life","☀"]];
+const CATS=[["finance","Finance","$"],["business","Business","B"],["math","Math","∑"],["health","Health","♥"],["education","Education","E"],["construction","Construction","⌂"],["date","Date & Time","◷"],["units","Unit Conversion","↔"],["stats","Statistics","σ"],["daily","Daily Life","☀"],["live","Live Rates","◉"],["pk","Pakistan Tools","★"]];
 const CAT=Object.fromEntries(CATS.map(([id,n,i])=>[id,{n,i}]));
 const GP=[[4,"A (4.0)"],[3.7,"A- (3.7)"],[3.3,"B+ (3.3)"],[3,"B (3.0)"],[2.7,"B- (2.7)"],[2.3,"C+ (2.3)"],[2,"C (2.0)"],[1.7,"C- (1.7)"],[1.3,"D+ (1.3)"],[1,"D (1.0)"],[0,"F (0.0)"]];
 const WU=[["kg","Kilograms"],["g","Grams"],["lb","Pounds"],["oz","Ounces"]];
@@ -144,7 +178,16 @@ const f=(x,d=2)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minim
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{const [y,m,d]=String(s).split("-").map(Number);const t=Date.UTC(y,m-1,d);if(isNaN(t))throw"Please pick valid dates.";return t};
 const DAY=864e5;
+const clean=s=>String(s).replace(/[,\s]/g,"");
 
+const TF={tola:11.6638,gram:1,ounce:31.1035,kg:1000};
+const TO=[["tola","Tola"],["gram","Gram"],["ounce","Troy ounce"],["kg","Kilogram"]];
+const LF={marla:272.25,kanal:5445,sqft:1,sqyd:9,sqm:10.7639104,acre:43560};
+const LO=[["marla","Marla"],["kanal","Kanal"],["sqft","Square feet"],["sqyd","Square yards"],["sqm","Square meters"],["acre","Acre"]];
+const ON=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+const TW=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+function below1000(n){let s="";if(n>=100){s+=ON[Math.floor(n/100)]+" Hundred";n%=100;if(n)s+=" and "}if(n>=20){s+=TW[Math.floor(n/10)];if(n%10)s+=" "+ON[n%10]}else if(n>0){s+=ON[n]}return s}
+function numWords(n){if(n===0)return "Zero";const parts=[[1e7,"Crore"],[1e5,"Lakh"],[1e3,"Thousand"]];let s="";for(const [v,name] of parts){if(n>=v){s+=below1000(Math.floor(n/v))+" "+name+" ";n%=v}}if(n>0)s+=below1000(n);return s.trim()}
 const C=[
 {id:"emi",e:"EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments. Example: a $500,000 loan at 9.5% for 10 years gives a monthly EMI of about $6,470.",cat:"finance",t:"Loan EMI",d:"Monthly installment, total interest and total payable for a loan.",
  f:[{k:"p",l:"Loan amount",v:500000,min:1000,max:50000000,s:1000},{k:"r",l:"Annual interest rate (%)",v:9.5,min:0,max:40,s:.1,rg:1},{k:"y",l:"Tenure (years)",v:10,min:1,max:40,s:1,rg:1}],
@@ -262,7 +305,15 @@ const C=[
 {id:"speed",e:"Each speed is converted to meters per second first: 1 km/h = 1/3.6 m/s, 1 mph = 0.44704 m/s and 1 knot = 0.514444 m/s. Example: 60 km/h equals about 37.28 mph.",cat:"units",t:"Speed Converter",d:"Convert between km/h, mph, m/s and knots.",
  f:[{k:"val",l:"Value",v:60,s:"any"},{k:"from",l:"From",t:"sel",v:"kmh",o:SO},{k:"to",l:"To",t:"sel",v:"mph",o:SO}],calc:CV(SF)},
 {id:"volume",e:"Each volume is converted through liters: 1 US gallon = 3.785 liters, 1 US cup = 0.2366 liters and 1 US fl oz = 0.02957 liters. Example: 1 liter equals about 4.23 US cups.",cat:"units",t:"Volume Converter",d:"Convert between liters, milliliters, gallons and cups.",
- f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"l",o:VO},{k:"to",l:"To",t:"sel",v:"cup",o:VO}],calc:CV(VF)}
+ f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"l",o:VO},{k:"to",l:"To",t:"sel",v:"cup",o:VO}],calc:CV(VF)},
+{id:"currency",e:"Exchange rates are taken from open.er-api.com, a free public source that updates once a day. Conversion uses USD as the base: amount × (rate of target ÷ rate of source). Example: 100 USD at 280 PKR per USD equals 28,000 PKR. Rates can differ from your bank or exchange, so check them before any transaction.",cat:"live",t:"Live Currency Converter",d:"Convert between world currencies using the latest published exchange rates.",f:[],calc:()=>[],live:"currency"},
+{id:"crypto",e:"Top 20 cryptocurrencies by market value, with prices in USD and 24-hour change from CoinGecko's public data. Prices move constantly on exchanges, so this page is for reference only and is not trading advice.",cat:"live",t:"Top Crypto Prices",d:"Live prices and 24-hour change of the top cryptocurrencies by market value.",f:[],calc:()=>[],live:"crypto"},
+{id:"zakat",u:"زکوٰۃ کیلکولیٹر",e:"Zakat is 2.5% of zakatable wealth held for one lunar year, if it reaches the nisab. This calculator uses the gold nisab of 7.5 tola. Enter today's gold price per tola from a reliable local source. Some scholars use the silver nisab (52.5 tola) instead, so check which one applies to you. Example: wealth of 2,000,000 PKR with gold at 400,000 PKR per tola gives a nisab of 3,000,000, so zakat is not due yet. Consult a qualified scholar for your exact situation.",cat:"pk",t:"Zakat Calculator (Pakistan)",d:"Estimate zakat in PKR on cash, gold, silver, business assets and investments, minus debts.",f:[{k:"gp",l:"Gold price per tola (PKR)",v:400000,min:0,max:1e9,s:"any"},{k:"sp",l:"Silver price per tola (PKR)",v:5000,min:0,max:1e8,s:"any"},{k:"cash",l:"Cash and bank balance (PKR)",v:500000,min:0,max:1e12,s:"any"},{k:"gold",l:"Gold owned (tola)",v:0,min:0,max:1e6,s:"any"},{k:"sil",l:"Silver owned (tola)",v:0,min:0,max:1e6,s:"any"},{k:"biz",l:"Business stock and investments (PKR)",v:0,min:0,max:1e12,s:"any"},{k:"debt",l:"Debts due now (PKR)",v:0,min:0,max:1e12,s:"any"}],calc:v=>{if(!(v.gp>0))throw"Enter today's gold price per tola.";if(![v.cash,v.gold,v.sil,v.sp,v.biz,v.debt].every(Number.isFinite))throw"Enter all amounts (use 0 if none).";if(v.gold<0||v.sil<0||v.cash<0)throw"Values cannot be negative.";const wealth=v.cash+v.gold*v.gp+v.sil*v.sp+v.biz-v.debt;const nisab=7.5*v.gp;const due=wealth>=nisab&&wealth>0;return[["Zakatable wealth (PKR)",f(wealth)],["Nisab, 7.5 tola gold (PKR)",f(nisab)],["Zakat due, 2.5% (PKR)",due?f(wealth*0.025):"Not due (below nisab)"]]}},
+{id:"tola",u:"تولہ کنورٹر",e:"Gold and silver in Pakistan are often measured in tola. 1 tola = 11.6638 grams, and 1 troy ounce = 31.1035 grams. Example: 2 tola equals about 23.33 grams. Local rates are quoted per tola, so converting helps when you compare them with international prices per ounce.",cat:"pk",t:"Tola, Gram and Ounce Converter",d:"Convert gold and silver weights between tola, grams, troy ounces and kilograms.",f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"tola",o:TO},{k:"to",l:"To",t:"sel",v:"gram",o:TO}],calc:CV(TF)},
+{id:"pksavings",u:"بچت اور منافع کیلکولیٹر",e:"Profit uses monthly compounding: final amount = deposit × (1 + annual rate ÷ 12 ÷ 100) to the power of months. Profit = final amount − deposit. Example: 100,000 PKR at 10% per year for 12 months gives a profit of about 10,471 PKR. Actual bank or profit-scheme returns can differ, so confirm the rate with your bank.",cat:"pk",t:"Savings Profit Calculator (PKR)",d:"Estimate profit and maturity amount on a savings deposit in Pakistani rupees.",f:[{k:"p",l:"Deposit amount (PKR)",v:100000,min:0,max:1e12,s:"any"},{k:"r",l:"Annual profit rate (%)",v:10,min:0,max:100,s:.1,rg:1},{k:"m",l:"Duration (months)",v:12,min:1,max:600,s:1,rg:1}],calc:v=>{if(!(v.p>=0)||!(v.m>0)||v.r<0)throw"Enter a valid deposit, rate and duration.";const A=v.p*(1+v.r/1200)**v.m;return[["Maturity amount (PKR)",f(A)],["Profit earned (PKR)",f(A-v.p)]]}},
+{id:"electricity",u:"بجلی کا بل کیلکولیٹر",e:"Estimated bill = (units × rate per unit + fixed charges) × (1 + tax %). Real bills use slab tariffs, fuel adjustment and other charges, so use the rate and charges printed on your own bill for the most accurate estimate. Example: 300 units at 50 PKR per unit, 200 PKR fixed charges and 18% tax gives about 17,936 PKR.",cat:"pk",t:"Electricity Bill Estimator (PKR)",d:"Estimate your electricity bill from units used, rate per unit, fixed charges and tax.",f:[{k:"u",l:"Units used (kWh)",v:300,min:0,max:100000,s:"any"},{k:"rate",l:"Rate per unit (PKR)",v:50,min:0,max:10000,s:"any"},{k:"fx",l:"Fixed charges (PKR)",v:200,min:0,max:1e6,s:"any"},{k:"tx",l:"Tax (%)",v:18,min:0,max:100,s:.1,rg:1}],calc:v=>{if(!(v.u>=0)||!(v.rate>=0)||!(v.fx>=0)||!(v.tx>=0))throw"Enter valid units, rate, charges and tax.";const energy=v.u*v.rate;const total=(energy+v.fx)*(1+v.tx/100);return[["Energy charges (PKR)",f(energy)],["Estimated total bill (PKR)",f(total)]]}},
+{id:"land",u:"مرلہ اور کنال کنورٹر",e:"Pakistani land is commonly measured in marla and kanal. 1 marla = 272.25 square feet, and 1 kanal = 20 marla = 5,445 square feet. Example: 10 marla equals 2,722.5 square feet, or about 252.93 square meters. Local sizes can vary by area, so confirm with your records.",cat:"pk",t:"Marla and Kanal Converter",d:"Convert land area between marla, kanal, square feet, square yards, square meters and acres.",f:[{k:"val",l:"Value",v:1,s:"any"},{k:"from",l:"From",t:"sel",v:"marla",o:LO},{k:"to",l:"To",t:"sel",v:"sqft",o:LO}],calc:CV(LF)},
+{id:"amountwords",u:"رقم الفاظ میں",e:"Converts an amount into words using the South Asian system: hundred, thousand, lakh and crore. Useful for cheques and receipts. Example: 1,234,567 becomes Twelve Lakh Thirty Four Thousand Five Hundred and Sixty Seven Rupees. Check the wording before using it on an official document.",cat:"pk",t:"Amount in Words (PKR)",d:"Write any rupee amount in words for cheques, receipts and invoices.",f:[{k:"a",l:"Amount (PKR)",v:250000,min:0,max:999999999,s:"any"}],calc:v=>{if(!(v.a>=0))throw"Enter a valid amount.";if(v.a>999999999)throw"Amount is too large (maximum 99 crore).";const paisa=Math.round(v.a*100);const rup=Math.floor(paisa/100),p=paisa%100;return[["In words",`Rupees ${numWords(rup)}${p?" and "+below1000(p)+" Paisa":""} Only`]]}}
 ];
 
 const PAGES={
@@ -281,7 +332,7 @@ const app=$("#app");
 let cat="",tt;
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
 function setMeta(title,desc){document.title=title;document.querySelector('meta[name="description"]').content=desc.slice(0,160)}
-const card=c=>`<a class="card" href="/calc/${c.id}"><span class="ic" aria-hidden="true">${CAT[c.cat].i}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></a>`;
+const card=c=>`<a class="card" href="/calc/${c.id}"><span class="ic" aria-hidden="true">${CAT[c.cat].i}</span><h3>${esc(c.t)}</h3>${c.u?`<p class="ur" dir="rtl" lang="ur">${esc(c.u)}</p>`:""}<p>${esc(c.d)}</p></a>`;
 
 const SLIDES=[
  {k:"Free for everyone",h:"Accurate calculators for everyday decisions",p:"Loans, health, math, construction and more. Instant results, no sign-up needed.",c:"Browse all tools",d:""},
@@ -299,7 +350,8 @@ function bindSlider(){clearInterval(sTimer);const h=$("#hero");if(!h)return;show
   h.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{showSlide(+d.dataset.i);restart()});
   h.onmouseenter=()=>clearInterval(sTimer);h.onmouseleave=restart;}
 
-const SEO_HTML=`<section class="panel" style="margin-top:32px"><h2 style="font-size:1.2rem">Free online calculators for everyday life</h2><p class="lead" style="margin:10px 0 0">Moosa Tech brings together calculators for loans, savings, health, math, construction, dates and unit conversions in one simple website. Every tool is free, works on phones and computers, and needs no sign-up.</p><p class="lead" style="margin:10px 0 0">Our finance calculators show monthly loan payments, interest and savings goals. Health tools estimate BMI, daily calorie needs and ideal body weight, in metric or imperial units. Math and construction tools help with percentages, areas, paint and concrete.</p><p class="lead" style="margin:10px 0 0">Each calculator explains its formula and gives a worked example, so you can understand the result and check it yourself. Choose a category above or search for a tool to get started.</p></section>`;
+const SEO_HTML=`<div class="feat"><div><b>Free to use</b><span>Every calculator is free, with no sign-up.</span></div><div><b>Clear formulas</b><span>Each tool shows its formula and a worked example.</span></div><div><b>Made for Pakistan</b><span>Zakat, marla and kanal, electricity bills, PKR tools and more.</span></div><div><b>Works everywhere</b><span>Built to work on phones, tablets and computers.</span></div></div><section class="panel" style="margin-top:32px"><h2 style="font-size:1.2rem">Free online calculators for everyday life</h2><p class="lead" style="margin:10px 0 0">Moosa Tech brings together calculators for loans, savings, health, math, construction, dates and unit conversions in one simple website. Every tool is free, works on phones and computers, and needs no sign-up.</p><p class="lead" style="margin:10px 0 0">Our finance calculators show monthly loan payments, interest and savings goals. Health tools estimate BMI, daily calorie needs and ideal body weight, in metric or imperial units. Math and construction tools help with percentages, areas, paint and concrete.</p><p class="lead" style="margin:10px 0 0">Each calculator explains its formula and gives a worked example, so you can understand the result and check it yourself. Choose a category above or search for a tool to get started.</p></section>`;
+function quickHTML(){return '<div class="quick">'+[["emi","Loan EMI"],["zakat","Zakat"],["bmi","BMI"],["currency","Currency"],["crypto","Crypto Prices"],["land","Marla & Kanal"]].map(p=>'<a class="qk" href="/calc/'+p[0]+'">'+p[1]+'</a>').join("")+'</div>'}
 function home(){
   setMeta("Moosa Tech – Free Online Calculators","Free, accurate online calculators for finance, health, math, construction, dates, units and more.");
   const q=$("#q").value.trim().toLowerCase();
@@ -307,7 +359,7 @@ function home(){
   const show=!q&&!cat;
   const favs=C.filter(c=>store.fav.includes(c.id));
   const rec=store.rec.map(id=>C.find(c=>c.id===id)).filter(Boolean);
-  app.innerHTML=(show?heroHTML():"")+
+  app.innerHTML=(show?heroHTML()+quickHTML():"")+
   `<div class="chips" role="group" aria-label="Filter by category"><button class="chip${cat===""?" on":""}" data-c="">All</button>${CATS.map(([id,n])=>`<button class="chip${cat===id?" on":""}" data-c="${id}">${n}</button>`).join("")}</div>`+
   (show&&favs.length?`<h2 class="sec">Favorites</h2><div class="grid">${favs.map(card).join("")}</div>`:"")+
   (show&&rec.length?`<h2 class="sec">Recently used</h2><div class="grid">${rec.map(card).join("")}</div>`:"")+
@@ -322,7 +374,49 @@ function page(k){
   app.innerHTML=`<article class="panel page"><a class="back" href="/">← Back to calculators</a><h1>${t}</h1><div class="lead page-body" style="margin-top:14px">${d}</div></article>`;
 }
 
+const LIVEFMT=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
+function liveView(c){
+  setMeta(c.t+" | Moosa Tech",c.d);
+  const isCur=c.live==="currency";
+  app.innerHTML=`<a class="back" href="/">← All calculators</a><div class="kicker">${CAT[c.cat].n}</div><h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">${esc(c.t)}</h1>${c.u?`<p class="ur" dir="rtl" lang="ur">${esc(c.u)}</p>`:""}<p class="lead">${esc(c.d)}</p><section class="panel"><div id="lbody"><p class="empty">Loading live data...</p></div></section><section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">How this works</h2><p class="lead" style="margin:10px 0 0">${esc(c.e)}</p><p class="lead" style="margin:10px 0 0"><strong>Disclaimer:</strong> Figures are indicative and may be delayed. Check your bank, exchange or trading platform before any transaction. Nothing on this page is financial or trading advice.</p></section>`;
+  if(isCur)loadCurrency();else loadCrypto();
+}
+let liveRates=null,liveTimer=null;
+async function loadCurrency(){
+  const box=$("#lbody");
+  try{
+    const r=await fetch("https://open.er-api.com/v6/latest/USD");const j=await r.json();
+    if(j.result!=="success")throw new Error("bad");
+    liveRates=j.rates;
+    const opts=Object.keys(liveRates).sort().map(k=>`<option value="${k}">${k}</option>`).join("");
+    box.innerHTML=`<div class="cgrid"><label>Amount<input id="amt" type="text" inputmode="decimal" value="100"></label><label>From<select id="from">${opts}</select></label><label>To<select id="to">${opts}</select></label></div><div class="r" style="margin-top:14px"><small id="cres-l"></small><b id="cres"></b></div><p class="lead" style="margin:14px 0 0" id="crate"></p><p class="lead" style="margin:6px 0 0">Source: open.er-api.com. Last updated: ${esc(j.time_last_update_utc||"unknown")}</p>`;
+    $("#from").value="USD";$("#to").value="PKR";
+    ["amt","from","to"].forEach(id=>$("#"+id).addEventListener("input",convertNow));
+    convertNow();
+  }catch(e){box.innerHTML=`<p class="err">Live rates abhi load nahi ho sake. Internet check karke page refresh karein.</p>`}
+}
+function convertNow(){
+  const a=parseFloat(clean($("#amt").value)),from=$("#from").value,to=$("#to").value;
+  if(!liveRates||!(a>=0)){$("#cres").textContent="Enter a valid amount";$("#crate").textContent="";return}
+  const rate=liveRates[to]/liveRates[from];
+  $("#cres-l").textContent=f(a,2)+" "+from+" equals";
+  $("#cres").textContent=f(a*rate,4)+" "+to;
+  $("#crate").textContent="1 "+from+" = "+LIVEFMT(rate)+" "+to;
+}
+async function loadCrypto(){
+  const box=$("#lbody");
+  const go=async()=>{
+    try{
+      const r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=false&price_change_percentage=24h");
+      const rows=await r.json();if(!Array.isArray(rows))throw new Error("bad");
+      const body=rows.map((x,i)=>{const p=x.current_price;const pf=p<1?f(p,6):f(p,2);const ch=x.price_change_percentage_24h;const cls=ch>=0?"up":"down";const chs=ch==null?"-":(ch>=0?"+":"")+f(ch,2)+"%";return `<tr><td>${i+1}</td><td><strong>${esc(x.name)}</strong> <span class="sym">${esc(String(x.symbol).toUpperCase())}</span></td><td>$${pf}</td><td class="${cls}">${chs}</td><td>$${f(x.market_cap/1e9,2)}B</td></tr>`}).join("");
+      box.innerHTML=`<div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Coin</th><th>Price (USD)</th><th>24h</th><th>Market cap</th></tr></thead><tbody>${body}</tbody></table></div><p class="lead" style="margin:12px 0 0">Source: CoinGecko. Updated ${new Date().toLocaleTimeString()}. Refreshes every 60 seconds.</p>`;
+    }catch(e){box.innerHTML=`<p class="err">Crypto prices abhi load nahi ho sake. Thodi dair baad refresh karein.</p>`}
+  };
+  await go();clearInterval(liveTimer);liveTimer=setInterval(()=>{if(!$("#lbody")){clearInterval(liveTimer);return}go()},60000);
+}
 function calc(c){
+  if(c.live){liveView(c);return}
   store.rec=[c.id,...store.rec.filter(x=>x!==c.id)].slice(0,6);persist();
   setMeta(`${c.t} Calculator | Moosa Tech`,c.d);
   const hist=[];let last=null;
@@ -330,14 +424,14 @@ function calc(c){
   const fieldHTML=x=>{
     if(x.t==="sel")return `<label for="in-${x.k}">${esc(x.l)}</label><select id="in-${x.k}">${x.o.map(([a,b])=>`<option value="${esc(a)}"${a==x.v?" selected":""}>${esc(b)}</option>`).join("")}</select>`;
     if(x.t==="date"||x.t==="text")return `<label for="in-${x.k}">${esc(x.l)}</label><input id="in-${x.k}" type="${x.t==="date"?"date":"text"}" value="${esc(x.v)}"${x.ph?` placeholder="${esc(x.ph)}"`:""}>`;
-    let h=`<label for="in-${x.k}">${esc(x.l)}${x.rg?`<span class="rv" id="rv-${x.k}">${x.v}</span>`:""}</label><input id="in-${x.k}" type="number" value="${x.v}" min="${x.min??""}" max="${x.max??""}" step="${x.s||"any"}">`;
+    let h=`<label for="in-${x.k}">${esc(x.l)}${x.rg?`<span class="rv" id="rv-${x.k}">${x.v}</span>`:""}</label><input id="in-${x.k}" type="text" inputmode="decimal" value="${x.v}" min="${x.min??""}" max="${x.max??""}" step="${x.s||"any"}">`;
     if(x.rg)h+=`<input id="rg-${x.k}" type="range" min="${x.min}" max="${x.max}" step="${x.s||1}" value="${x.v}" aria-label="${esc(x.l)} slider">`;
     return h;
   };
   const fields=c.f.map(x=>`<div class="fw" data-w="${x.w||""}">${fieldHTML(x)}</div>`).join("");
   app.innerHTML=`<a class="back" href="/">← All calculators</a>
   <div class="kicker">${CAT[c.cat].n}</div>
-  <h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">${esc(c.t)}</h1>
+  <h1 style="font-size:clamp(1.7rem,4vw,2.3rem);margin-top:4px">${esc(c.t)}</h1>${c.u?`<p class="ur" dir="rtl" lang="ur">${esc(c.u)}</p>`:""}
   <p class="lead">${esc(c.d)}</p>
   <div class="wrap">
     <section class="panel">
@@ -356,7 +450,7 @@ function calc(c){
       <section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">History</h2><ol class="hist" id="hist"><li>No saved results yet.</li></ol></section>
     </div>
   </div><section class="panel" style="margin-top:20px"><h2 style="font-size:1.1rem">How this calculator works</h2><p class="lead" style="margin:10px 0 0">${esc(c.e||"")}</p></section>`;
-  function read(){const v={};c.f.forEach(x=>{const raw=$("#in-"+x.k).value;v[x.k]=x.t==="sel"?(raw!==""&&!isNaN(+raw)?+raw:raw):(x.t==="date"||x.t==="text")?raw:(raw===""?NaN:+raw)});return v}
+  function read(){const v={};c.f.forEach(x=>{const raw=$("#in-"+x.k).value;v[x.k]=x.t==="sel"?(raw!==""&&!isNaN(+raw)?+raw:raw):(x.t==="date"||x.t==="text")?raw:(clean(raw)===""?NaN:+clean(raw))});return v}
   function applyWhen(){c.f.forEach(x=>{if(!x.w)return;const [k,val]=x.w.split("=");const el=document.querySelector("#in-"+k);const on=!!el&&String(el.value)===val;document.querySelector("#in-"+x.k).closest(".fw").style.display=on?"":"none"})}
   function run(){
     applyWhen();try{last=c.calc(read());$("#err").textContent="";$("#res").innerHTML=last.map(([l,v])=>`<div class="r"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("")}
