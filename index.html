@@ -173,6 +173,19 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 .lang-menu li{padding:9px 14px;border-radius:8px;cursor:pointer;color:#c9d4e8;font-size:.9rem;white-space:nowrap}
 .lang-menu li:hover{background:rgba(255,255,255,.08);color:#fff}
 .lang-menu li.on{color:#ff8a2b;font-weight:700}
+
+/* Dark mode: colours only, no layout changes */
+.themebtn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.themebtn:hover{border-color:var(--blue)}
+html[data-theme=dark] body{background:#0b1120;color:#e6ecf8}
+html[data-theme=dark] .top{background:rgba(11,17,32,.95);border-bottom-color:#24304a}
+html[data-theme=dark] .brand,html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .top nav a{color:#e6ecf8}
+html[data-theme=dark] .now{background:#1a2540;border-color:#2a3858;color:#e6ecf8}
+html[data-theme=dark] #q,html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#0f1729;color:#e6ecf8;border-color:#2a3858}
+html[data-theme=dark] .btn,html[data-theme=dark] .chip,html[data-theme=dark] .qk,html[data-theme=dark] .card,html[data-theme=dark] .ccard,html[data-theme=dark] .feat div,html[data-theme=dark] .panel,html[data-theme=dark] .r,html[data-theme=dark] .ic{background:#131c31;border-color:#2a3858;color:#e6ecf8}
+html[data-theme=dark] .btn.p{background:#1e4fb8;border-color:#1e4fb8;color:#fff}
+html[data-theme=dark] .themebtn{background:#131c31;border-color:#2a3858;color:#e6ecf8}
+html[data-theme=dark] p,html[data-theme=dark] small,html[data-theme=dark] .card p{color:#b4bfd6}
 </style>
 <link rel="canonical" href="/">
 <meta name="robots" content="index,follow">
@@ -180,6 +193,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 <meta property="og:description" content="Free, accurate online calculators for finance, health, math, construction, dates, units and more. No sign-up needed.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<script>(function(){try{if(localStorage.getItem("mt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})();</script>
 </head>
 <body>
 <header class="top">
@@ -187,6 +201,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
   <input id="q" type="search" placeholder="Search calculators" aria-label="Search calculators">
   <div class="now" id="now" title="Current time in Pakistan (PKT)" aria-label="Current time in Pakistan"></div>
   <nav aria-label="Main"><a href="#page/about">About</a><a href="#page/contact">Contact</a></nav>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Dark or light mode" title="Dark / light mode"></button>
 </header>
 <main id="app"></main>
 <footer class="ft">
@@ -559,6 +574,11 @@ route();
   var t=Date.parse(dob.value+"T00:00:00Z");if(isNaN(t))return;
   lbl.nextElementSibling.textContent=Math.floor((Date.now()-t)/1000).toLocaleString("en-US");
 },1000)})();
+</script>
+<script>
+(function(){var b=document.getElementById("themeBtn");function p(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(b){b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-pressed",String(d))}}
+if(b)b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var n=d?"light":"dark";if(n==="dark")document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("mt-theme",n)}catch(e){}p()};
+p()})();
 </script>
 </body>
 </html>
