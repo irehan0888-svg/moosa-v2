@@ -173,6 +173,21 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 .lang-menu li{padding:9px 14px;border-radius:8px;cursor:pointer;color:#c9d4e8;font-size:.9rem;white-space:nowrap}
 .lang-menu li:hover{background:rgba(255,255,255,.08);color:#fff}
 .lang-menu li.on{color:#ff8a2b;font-weight:700}
+
+/* Dark mode */
+html[data-theme=dark]{color-scheme:dark;--navy:#e8efff;--blue:#7fa6ff;--paper:#0b1120;--ink:#e6ecf8;--muted:#9aa8c4;--line:#24304a;--card:#131c31}
+html[data-theme=dark] body{background:var(--paper);color:var(--ink)}
+html[data-theme=dark] .top{background:rgba(11,17,32,.94)!important;border-color:#24304a!important}
+html[data-theme=dark] .btn,html[data-theme=dark] .chip,html[data-theme=dark] .qk,html[data-theme=dark] .feat div,html[data-theme=dark] .ccard{background:#131c31;border-color:#2a3858;color:#e6ecf8}
+html[data-theme=dark] .btn.p{background:#1e4fb8;border-color:#1e4fb8;color:#fff}
+html[data-theme=dark] .hbtn{background:linear-gradient(135deg,#ff8a2b,#ff5e1a);color:#fff;border-color:transparent}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#0f1729;color:#e6ecf8;border-color:#2a3858}
+html[data-theme=dark] .hero{box-shadow:none}
+/* Theme button and live clock */
+.themebtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;line-height:1;padding:0;flex:none}
+.themebtn:hover{border-color:var(--blue)}
+@media (max-width:700px){.top .now{display:none}}
+.themebtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:50px;height:50px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 26px -10px rgba(11,37,89,.55);cursor:pointer;padding:0}
 </style>
 <link rel="canonical" href="/">
 <meta name="robots" content="index,follow">
@@ -180,6 +195,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 <meta property="og:description" content="Free, accurate online calculators for finance, health, math, construction, dates, units and more. No sign-up needed.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<script>(function(){try{var t=localStorage.getItem("mt-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 </head>
 <body>
 <header class="top">
@@ -188,6 +204,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
   <div class="now" id="now" title="Current time in Pakistan (PKT)" aria-label="Current time in Pakistan"></div>
   <nav aria-label="Main"><a href="/about">About</a><a href="/contact">Contact</a></nav>
 </header>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch dark and light mode" title="Dark / light mode"></button>
 <main id="app"></main>
 <footer class="ft">
  <div class="ft-in">
@@ -204,7 +221,7 @@ input:focus,select:focus{outline:3px solid rgba(30,79,184,.2);border-color:var(-
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.__route="";</script>
+<script>window.__route=(function(){var p=location.pathname.replace(/\/+$/,"");var m=p.match(/^\/calc\/([a-z0-9-]+)$/i);return m?"calc/"+m[1]:""})();</script>
 <script>
 const CATS=[["finance","Finance","$"],["business","Business","B"],["math","Math","∑"],["health","Health","♥"],["education","Education","E"],["construction","Construction","⌂"],["date","Date & Time","◷"],["units","Unit Conversion","↔"],["stats","Statistics","σ"],["daily","Daily Life","☀"],["live","Live Rates","◉"],["pk","Pakistan Tools","★"]];
 const CAT=Object.fromEntries(CATS.map(([id,n,i])=>[id,{n,i}]));
@@ -271,7 +288,7 @@ const C=[
  calc:v=>{const d=Math.round(Math.abs(pd(v.e)-pd(v.s))/DAY);return[["Days",f(d,0)],["Weeks",f(d/7,1)],["Months (approx.)",f(d/30.4375,1)],["Years (approx.)",f(d/365.25,2)]]}},
 {id:"age",e:"Years, months and days are counted from your date of birth to today, borrowing a month or year where needed. Example: someone born on 15 June 1995 has an age that changes on every birthday, and the total days lived is shown too.",cat:"date",t:"Age Calculator",d:"Exact age in years, months and days from a date of birth.",
  f:[{k:"dob",l:"Date of birth",t:"date",v:"1995-06-15"}],
- calc:v=>{const b=v.dob.split("-").map(Number),now=new Date();const ny=now.getFullYear(),nm=now.getMonth()+1,nd=now.getDate();if(pd(v.dob)>Date.UTC(ny,nm-1,nd))throw"Date of birth cannot be in the future.";let y=ny-b[0],m=nm-b[1],d=nd-b[2];if(d<0){m--;d+=new Date(ny,nm-1,0).getDate()}if(m<0){y--;m+=12}const days=Math.floor((Date.UTC(ny,nm-1,nd)-pd(v.dob))/DAY);return[["Age",`${y} years, ${m} months, ${d} days`],["Total days lived",f(days,0)]]}},
+ calc:v=>{const b=v.dob.split("-").map(Number),now=new Date();const ny=now.getFullYear(),nm=now.getMonth()+1,nd=now.getDate();if(pd(v.dob)>Date.UTC(ny,nm-1,nd))throw"Date of birth cannot be in the future.";let y=ny-b[0],m=nm-b[1],d=nd-b[2];if(d<0){m--;d+=new Date(ny,nm-1,0).getDate()}if(m<0){y--;m+=12}const days=Math.floor((Date.UTC(ny,nm-1,nd)-pd(v.dob))/DAY);window.__ageBase=Date.now();window.__ageSecs0=Math.floor((Date.now()-pd(v.dob))/1000);return[["Age",`${y} years, ${m} months, ${d} days`],["Total days lived",f(days,0)],["Total seconds lived",f(window.__ageSecs0,0)]]}},
 {id:"units",e:"The value is multiplied by the factor for the starting unit and divided by the factor for the target unit, using meters as the base. Example: 10 km ÷ 1.609344 ≈ 6.2137 miles.",cat:"units",t:"Length Converter",d:"Convert between metric and imperial length units instantly.",
  f:[{k:"val",l:"Value",v:10,s:"any"},{k:"from",l:"From",t:"sel",v:"km",o:UNITS},{k:"to",l:"To",t:"sel",v:"mi",o:UNITS}],
  calc:v=>{if(!Number.isFinite(v.val))throw"Enter a value to convert.";const r=v.val*LEN[v.from]/LEN[v.to];return[["Result",`${f(r,6)} ${v.to}`],["Formula",`${v.val} ${v.from} × ${f(LEN[v.from],6)} ÷ ${f(LEN[v.to],6)}`]]}},
@@ -549,6 +566,23 @@ $("#q").addEventListener("input",()=>{if(window.__route){location.href="/";retur
 (function(){const el=document.getElementById("now");if(!el)return;const tick=()=>{const n=new Date();el.innerHTML='<span class="dot-live"></span><span>'+esc(n.toLocaleTimeString("en-US",{timeZone:"Asia/Karachi",hour:"numeric",minute:"2-digit",second:"2-digit"}))+'</span><span class="nd">· '+esc(n.toLocaleDateString("en-US",{timeZone:"Asia/Karachi",weekday:"short",day:"numeric",month:"short",year:"numeric"}))+' · PKT</span>'};tick();setInterval(tick,1000)})();
 window.addEventListener("hashchange",route);
 route();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("themeBtn");
+  function paint(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(btn){btn.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";btn.setAttribute("aria-pressed",String(d));}}
+  if(btn){btn.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var n=d?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("mt-theme",n)}catch(e){}paint();};}
+  paint();
+  // Live seconds for the age calculator (reads the date of birth directly, ticks every second)
+  setInterval(function(){
+    var els=document.querySelectorAll("#res small"),lbl=null;
+    for(var i=0;i<els.length;i++){if(els[i].textContent.trim()==="Total seconds lived"){lbl=els[i];break}}
+    if(!lbl||!lbl.nextElementSibling)return;
+    var dob=document.getElementById("in-dob");if(!dob||!dob.value)return;
+    var t=Date.parse(dob.value+"T00:00:00Z");if(isNaN(t))return;
+    lbl.nextElementSibling.textContent=Math.floor((Date.now()-t)/1000).toLocaleString("en-US");
+  },1000);
+})();
 </script>
 </body>
 </html>
